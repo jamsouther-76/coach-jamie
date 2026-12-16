@@ -1070,3 +1070,211 @@ section[id],
     animation: none !important;
   }
 }
+/* ---------- Lion's Den Gear (shop) ---------- */
+.gear-intro {
+  margin-top: 12px;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.gear-grid {
+  display: grid;
+  gap: 22px;
+  margin-top: 22px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gear-card {
+  background: var(--card);
+  color: var(--white);
+  border-radius: 22px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 6px solid var(--pink);
+  box-shadow: var(--shadow);
+}
+
+.gear-media {
+  position: relative;
+  background: var(--white);
+}
+
+.gear-media img {
+  width: 100%;
+  height: auto;
+}
+
+.gear-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--pink);
+  color: var(--white);
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.gear-body {
+  padding: 22px 20px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.gear-name {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 5.5vw, 2.1rem);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.gear-price {
+  margin-top: 8px;
+}
+
+.gear-amount {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 0.9;
+  color: var(--pink);
+}
+
+.gear-specs {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gear-specs li {
+  background: var(--row);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.gear-specs span {
+  color: #f3d5e3;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-right: 6px;
+}
+
+.gear-details {
+  margin: 16px 0 0;
+  display: grid;
+  gap: 2px;
+}
+
+.gear-details dt {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pink);
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+.gear-details dd {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.gear-kjv {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+}
+
+.gear-actions {
+  margin-top: 20px;
+}
+
+.gear-actions .btn-block {
+  margin-top: 0;
+}
+
+.gear-alt {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.gear-alt a {
+  color: #ff8fc4;
+  font-weight: 700;
+}
+
+.gear-alt a:hover {
+  color: #ffb3d6;
+}
+
+/* One product: feature layout on wider screens. Two or more products: side-by-side cards. */
+@media (min-width: 760px) {
+  .gear-grid:has(> .gear-card:only-child) {
+    grid-template-columns: minmax(0, 960px);
+    justify-content: center;
+  }
+
+  .gear-grid:has(> .gear-card:only-child) .gear-card {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .gear-grid:has(> .gear-card:only-child) .gear-media {
+    display: flex;
+    align-items: center;
+  }
+
+  .gear-grid:has(> .gear-card:not(:only-child)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .gear-body {
+    padding: 28px 28px 26px;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 880px) {
+  #gear {
+    scroll-margin-top: 84px;
+  }
+}
+
+.gear-pay-note {
+  margin-top: 12px;
+  background: var(--row);
+  border-left: 4px solid var(--pink);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+@media (max-width: 759px) {
+  .gear-media {
+    padding-top: 46px;
+  }
+}
