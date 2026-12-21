@@ -1278,3 +1278,75 @@ section[id],
     padding-top: 46px;
   }
 }
+
+/* ---------- Shop Unicity ---------- */
+.unicity-card {
+  margin-top: 22px;
+  background: var(--card);
+  color: var(--white);
+  border-radius: 22px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 6px solid var(--pink);
+  box-shadow: var(--shadow);
+}
+
+.unicity-qr {
+  background: var(--white);
+  padding: 22px 22px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.unicity-qr a {
+  display: block;
+  border-radius: 8px;
+}
+
+.unicity-qr img {
+  width: min(240px, 68vw);
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.unicity-scan {
+  margin-top: 6px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.unicity-body {
+  padding: 22px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.unicity-copy {
+  margin-top: 12px;
+  font-size: 1.12rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+@media (min-width: 760px) {
+  .unicity-card {
+    grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+    max-width: 960px;
+    margin-inline: auto;
+  }
+
+  .unicity-body {
+    padding: 28px 32px;
+  }
+}
+
+@media (min-width: 880px) {
+  #unicity {
+    scroll-margin-top: 84px;
+  }
+}
