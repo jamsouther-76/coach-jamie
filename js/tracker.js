@@ -104,7 +104,26 @@
     clients: [],
     selectedClient: null,
     coachDate: todayISO(),
-    recovery: false
+    recovery: false,
+    photos: {
+      client: { front: null, side: null },
+      coach: { front: null, side: null }
+    },
+    signedUrls: {},
+    compareView: {
+      client: { pose: "front" },
+      coach: { pose: "front" }
+    }
+  };
+
+  var PHOTO_BUCKET = "body-scan-photos";
+  var SOURCE_LABELS = {
+    manual: "Manual / tape",
+    inbody: "InBody",
+    smart_scale: "Smart scale",
+    navy_estimate: "Navy estimate",
+    clinic_scan: "Clinic scan",
+    methreesixty: "MeThreeSixty 3D Scan"
   };
 
   var sb = null;
@@ -516,7 +535,7 @@
     return '<span class="delta ' + cls + '">' + sign + diff + "</span>";
   }
 
-  function renderScanSummary(scans, statsId, chartId, historyId, allowDelete) {
+  async function renderScanSummary(scans, statsId, chartId, historyId, allowDelete, compareId, kind) {
     var latest = scans[0];
     var prev = scans[1];
     var stats = [
@@ -543,15 +562,31 @@
     $(chartId).innerHTML = buildChart(scans.slice().reverse());
     if (!scans.length) {
       $(historyId).innerHTML = '<p class="empty-state">No check-ins yet. Your first scan will show up here.</p>';
+      if (compareId) {
+        $(compareId).hidden = true;
+        $(compareId).innerHTML = "";
+      }
       return;
     }
     $(historyId).innerHTML = scans
       .map(function (scan) {
+        var thumbs = "";
+        if (scan.front_photo_path || scan.side_photo_path) {
+          thumbs =
+            '<div class="scan-thumbs">' +
+            (scan.front_photo_path
+              ? '<figure><img data-photo-path="' + escapeHtml(scan.front_photo_path) + '" alt="Front progress photo"><figcaption>Front</figcaption></figure>'
+              : "") +
+            (scan.side_photo_path
+              ? '<figure><img data-photo-path="' + escapeHtml(scan.side_photo_path) + '" alt="Side progress photo"><figcaption>Side</figcaption></figure>'
+              : "") +
+            "</div>";
+        }
         return (
           '<article class="scan-card"><div class="scan-meta"><div><strong>' +
           escapeHtml(scan.scan_date) +
           "</strong><div class=\"muted\">" +
-          escapeHtml((scan.scan_source || "manual").replace("_", " ")) +
+          escapeHtml(SOURCE_LABELS[scan.scan_source] || scan.scan_source || "Manual / tape") +
           "</div></div>" +
           (allowDelete
             ? '<button class="icon-btn" type="button" data-delete-scan="' +
@@ -567,10 +602,14 @@
           ]
             .filter(Boolean)
             .join(" · ") +
-          "</p></article>"
+          "</p>" +
+          thumbs +
+          "</article>"
         );
       })
       .join("");
+    await hydrateSignedImages($(historyId));
+    if (compareId) await renderCompare(scans, compareId, kind || "client");
   }
 
   function buildChart(scans) {
@@ -649,6 +688,224 @@
       .join("");
   }
 
+  function photoSlot(kind) {
+    return kind === "coach" ? state.photos.coach : state.photos.client;
+  }
+
+  function photoIds(kind) {
+    if (kind === "coach") {
+      return {
+        frontInput: "coach-scan-front-photo",
+        sideInput: "coach-scan-side-photo",
+        frontPreview: "coach-scan-front-preview",
+        sidePreview: "coach-scan-side-preview",
+        frontClear: "coach-scan-front-clear",
+        sideClear: "coach-scan-side-clear"
+      };
+    }
+    return {
+      frontInput: "scan-front-photo",
+      sideInput: "scan-side-photo",
+      frontPreview: "scan-front-preview",
+      sidePreview: "scan-side-preview",
+      frontClear: "scan-front-clear",
+      sideClear: "scan-side-clear"
+    };
+  }
+
+  function clearPhoto(kind, pose) {
+    var slot = photoSlot(kind);
+    var ids = photoIds(kind);
+    if (slot[pose] && slot[pose].previewUrl) URL.revokeObjectURL(slot[pose].previewUrl);
+    slot[pose] = null;
+    $(ids[pose + "Input"]).value = "";
+    $(ids[pose + "Preview"]).hidden = true;
+    $(ids[pose + "Preview"]).removeAttribute("src");
+    $(ids[pose + "Clear"]).hidden = true;
+  }
+
+  function clearPhotoSet(kind) {
+    clearPhoto(kind, "front");
+    clearPhoto(kind, "side");
+  }
+
+  function loadImageElement(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        resolve(img);
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error("Please choose a JPEG, PNG, or WebP photo."));
+      };
+      img.src = url;
+    });
+  }
+
+  async function compressPhoto(file) {
+    if (!file) return null;
+    var source;
+    if (window.createImageBitmap) {
+      try {
+        source = await createImageBitmap(file);
+      } catch (err) {
+        source = await loadImageElement(file);
+      }
+    } else {
+      source = await loadImageElement(file);
+    }
+    var width = source.width;
+    var height = source.height;
+    var longest = Math.max(width, height);
+    var scale = longest > 1200 ? 1200 / longest : 1;
+    var canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
+    var ctx = canvas.getContext("2d");
+    ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+    if (source.close) source.close();
+    var blob = await new Promise(function (resolve, reject) {
+      canvas.toBlob(
+        function (result) {
+          if (result) resolve(result);
+          else reject(new Error("Could not prepare that photo. Please try another image."));
+        },
+        "image/jpeg",
+        0.85
+      );
+    });
+    return blob;
+  }
+
+  async function setPhotoFromInput(kind, pose, file) {
+    if (!file) {
+      clearPhoto(kind, pose);
+      return;
+    }
+    var blob = await compressPhoto(file);
+    var slot = photoSlot(kind);
+    var ids = photoIds(kind);
+    if (slot[pose] && slot[pose].previewUrl) URL.revokeObjectURL(slot[pose].previewUrl);
+    var previewUrl = URL.createObjectURL(blob);
+    slot[pose] = { blob: blob, previewUrl: previewUrl };
+    $(ids[pose + "Preview"]).src = previewUrl;
+    $(ids[pose + "Preview"]).hidden = false;
+    $(ids[pose + "Clear"]).hidden = false;
+  }
+
+  async function uploadScanPhoto(userId, pose, blob, stamp) {
+    var path = userId + "/" + stamp + "-" + pose + ".jpg";
+    var res = await sb.storage.from(PHOTO_BUCKET).upload(path, blob, {
+      contentType: "image/jpeg",
+      upsert: false
+    });
+    if (res.error) throw res.error;
+    return path;
+  }
+
+  async function attachPhotosToPayload(payload, userId, kind) {
+    var slot = photoSlot(kind);
+    var stamp = Date.now();
+    var uploaded = [];
+    try {
+      if (slot.front) {
+        payload.front_photo_path = await uploadScanPhoto(userId, "front", slot.front.blob, stamp);
+        uploaded.push(payload.front_photo_path);
+      }
+      if (slot.side) {
+        payload.side_photo_path = await uploadScanPhoto(userId, "side", slot.side.blob, stamp);
+        uploaded.push(payload.side_photo_path);
+      }
+      return uploaded;
+    } catch (err) {
+      if (uploaded.length) await sb.storage.from(PHOTO_BUCKET).remove(uploaded);
+      throw err;
+    }
+  }
+
+  async function signedPhotoUrl(path) {
+    if (!path) return "";
+    if (state.signedUrls[path]) return state.signedUrls[path];
+    var res = await sb.storage.from(PHOTO_BUCKET).createSignedUrl(path, 3600);
+    if (res.error) throw res.error;
+    state.signedUrls[path] = res.data.signedUrl;
+    return res.data.signedUrl;
+  }
+
+  async function hydrateSignedImages(root) {
+    var images = root.querySelectorAll("img[data-photo-path]");
+    for (var i = 0; i < images.length; i++) {
+      var img = images[i];
+      var path = img.getAttribute("data-photo-path");
+      try {
+        img.src = await signedPhotoUrl(path);
+        img.hidden = false;
+      } catch (err) {
+        img.alt = "Photo unavailable";
+      }
+    }
+  }
+
+  function scansWithPhotos(scans) {
+    return scans.filter(function (scan) {
+      return scan.front_photo_path || scan.side_photo_path;
+    });
+  }
+
+  async function renderCompare(scans, compareId, kind) {
+    var el = $(compareId);
+    var photoScans = scansWithPhotos(scans).slice().sort(function (a, b) {
+      return a.scan_date < b.scan_date ? -1 : a.scan_date > b.scan_date ? 1 : 0;
+    });
+    if (photoScans.length < 2) {
+      el.hidden = true;
+      el.innerHTML = "";
+      return;
+    }
+    var view = state.compareView[kind];
+    var beforeId = view.beforeId || photoScans[0].id;
+    var afterId = view.afterId || photoScans[photoScans.length - 1].id;
+    if (!photoScans.some(function (scan) { return scan.id === beforeId; })) beforeId = photoScans[0].id;
+    if (!photoScans.some(function (scan) { return scan.id === afterId; })) afterId = photoScans[photoScans.length - 1].id;
+    view.beforeId = beforeId;
+    view.afterId = afterId;
+    var pose = view.pose === "side" ? "side" : "front";
+    var before = photoScans.find(function (scan) { return scan.id === beforeId; });
+    var after = photoScans.find(function (scan) { return scan.id === afterId; });
+    var beforePath = pose === "side" ? before.side_photo_path : before.front_photo_path;
+    var afterPath = pose === "side" ? after.side_photo_path : after.front_photo_path;
+    el.hidden = false;
+    el.innerHTML =
+      "<h3>Before &amp; After</h3>" +
+      '<p class="help-text">Compare two check-ins with progress photos.</p>' +
+      '<div class="form-grid two">' +
+      '<div class="field"><label for="' + compareId + '-before">Before</label><select id="' + compareId + '-before" data-compare-before="' + kind + '">' +
+      photoScans.map(function (scan) {
+        return '<option value="' + escapeHtml(scan.id) + '"' + (scan.id === beforeId ? " selected" : "") + ">" + escapeHtml(scan.scan_date) + "</option>";
+      }).join("") +
+      "</select></div>" +
+      '<div class="field"><label for="' + compareId + '-after">After</label><select id="' + compareId + '-after" data-compare-after="' + kind + '">' +
+      photoScans.map(function (scan) {
+        return '<option value="' + escapeHtml(scan.id) + '"' + (scan.id === afterId ? " selected" : "") + ">" + escapeHtml(scan.scan_date) + "</option>";
+      }).join("") +
+      "</select></div></div>" +
+      '<div class="compare-toggle" role="group" aria-label="Photo angle">' +
+      '<button class="btn-tracker-line" type="button" data-compare-pose="front" data-compare-kind="' + kind + '" aria-pressed="' + (pose === "front" ? "true" : "false") + '">Front</button>' +
+      '<button class="btn-tracker-line" type="button" data-compare-pose="side" data-compare-kind="' + kind + '" aria-pressed="' + (pose === "side" ? "true" : "false") + '">Side</button>' +
+      "</div>" +
+      '<div class="compare-photos">' +
+      "<figure><figcaption>" + escapeHtml(before.scan_date) + "</figcaption>" +
+      (beforePath ? '<img data-photo-path="' + escapeHtml(beforePath) + '" alt="Before ' + pose + ' photo">' : '<p class="empty-state">No ' + pose + " photo</p>") +
+      "</figure>" +
+      "<figure><figcaption>" + escapeHtml(after.scan_date) + "</figcaption>" +
+      (afterPath ? '<img data-photo-path="' + escapeHtml(afterPath) + '" alt="After ' + pose + ' photo">' : '<p class="empty-state">No ' + pose + " photo</p>") +
+      "</figure></div>";
+    await hydrateSignedImages(el);
+  }
+
   function scanPayloadFrom(prefix, userId) {
     function val(id) {
       var el = $(prefix + id);
@@ -686,7 +943,7 @@
 
   async function refreshScans() {
     state.scans = await loadScans(state.user.id);
-    renderScanSummary(state.scans, "scan-stats", "scan-chart", "scan-history", true);
+    await renderScanSummary(state.scans, "scan-stats", "scan-chart", "scan-history", true, "scan-compare", "client");
   }
 
   async function loadClients() {
@@ -744,7 +1001,7 @@
     $("coach-log-date").value = state.coachDate;
     await refreshCoachFood();
     var scans = await loadScans(userId);
-    renderScanSummary(scans, "coach-scan-stats", "coach-scan-chart", "coach-scan-history", false);
+    await renderScanSummary(scans, "coach-scan-stats", "coach-scan-chart", "coach-scan-history", false, "coach-scan-compare", "coach");
   }
 
   async function refreshCoachFood() {
@@ -1111,18 +1368,69 @@
         banner(friendlyError(err), "error");
       }
     });
+    $("use-methree-btn").addEventListener("click", function () {
+      $("scan-source").value = "methreesixty";
+      $("scan-form").scrollIntoView({ behavior: "smooth", block: "start" });
+      banner("MeThreeSixty 3D Scan is selected. Enter the numbers from the app, then save.", "info");
+    });
+
+    function bindPhotoInputs(kind) {
+      var ids = photoIds(kind);
+      ["front", "side"].forEach(function (pose) {
+        $(ids[pose + "Input"]).addEventListener("change", async function (event) {
+          try {
+            await setPhotoFromInput(kind, pose, event.target.files && event.target.files[0]);
+          } catch (err) {
+            clearPhoto(kind, pose);
+            banner(friendlyError(err), "error");
+          }
+        });
+        $(ids[pose + "Clear"]).addEventListener("click", function () {
+          clearPhoto(kind, pose);
+        });
+      });
+    }
+    bindPhotoInputs("client");
+    bindPhotoInputs("coach");
+
+    function bindCompare(compareId, kind, reload) {
+      $(compareId).addEventListener("change", async function (event) {
+        var before = event.target.closest("[data-compare-before]");
+        var after = event.target.closest("[data-compare-after]");
+        if (!before && !after) return;
+        if (before) state.compareView[kind].beforeId = before.value;
+        if (after) state.compareView[kind].afterId = after.value;
+        await reload();
+      });
+      $(compareId).addEventListener("click", async function (event) {
+        var btn = event.target.closest("[data-compare-pose]");
+        if (!btn) return;
+        state.compareView[kind].pose = btn.getAttribute("data-compare-pose");
+        await reload();
+      });
+    }
+    bindCompare("scan-compare", "client", refreshScans);
+    bindCompare("coach-scan-compare", "coach", async function () {
+      if (!state.selectedClient) return;
+      var scans = await loadScans(state.selectedClient.user_id);
+      await renderScanSummary(scans, "coach-scan-stats", "coach-scan-chart", "coach-scan-history", false, "coach-scan-compare", "coach");
+    });
     $("scan-form").addEventListener("submit", async function (event) {
       event.preventDefault();
+      var uploaded = [];
       try {
         var payload = scanPayloadFrom("scan-", state.user.id);
+        uploaded = await attachPhotosToPayload(payload, state.user.id, "client");
         var res = await sb.from("body_scans").insert(payload);
         if (res.error) throw res.error;
         event.target.reset();
         $("scan-date").value = todayISO();
         $("scan-source").value = "manual";
+        clearPhotoSet("client");
         await refreshScans();
         banner("Check-in saved.", "ok");
       } catch (err) {
+        if (uploaded.length) await sb.storage.from(PHOTO_BUCKET).remove(uploaded);
         banner(friendlyError(err), "error");
       }
     });
@@ -1130,8 +1438,16 @@
       var btn = event.target.closest("[data-delete-scan]");
       if (!btn) return;
       try {
-        var res = await sb.from("body_scans").delete().eq("id", btn.getAttribute("data-delete-scan"));
+        var scanId = btn.getAttribute("data-delete-scan");
+        var existing = state.scans.find(function (scan) {
+          return scan.id === scanId;
+        });
+        var res = await sb.from("body_scans").delete().eq("id", scanId);
         if (res.error) throw res.error;
+        var paths = [];
+        if (existing && existing.front_photo_path) paths.push(existing.front_photo_path);
+        if (existing && existing.side_photo_path) paths.push(existing.side_photo_path);
+        if (paths.length) await sb.storage.from(PHOTO_BUCKET).remove(paths);
         await refreshScans();
         banner("Check-in deleted.", "ok");
       } catch (err) {
@@ -1199,13 +1515,18 @@
       if (!state.selectedClient) return;
       try {
         var payload = scanPayloadFrom("coach-scan-", state.selectedClient.user_id);
+        var uploaded = await attachPhotosToPayload(payload, state.selectedClient.user_id, "coach");
         var res = await sb.from("body_scans").insert(payload);
-        if (res.error) throw res.error;
+        if (res.error) {
+          if (uploaded.length) await sb.storage.from(PHOTO_BUCKET).remove(uploaded);
+          throw res.error;
+        }
         $("coach-scan-form").hidden = true;
         event.target.reset();
         $("coach-scan-date").value = todayISO();
+        clearPhotoSet("coach");
         var scans = await loadScans(state.selectedClient.user_id);
-        renderScanSummary(scans, "coach-scan-stats", "coach-scan-chart", "coach-scan-history", false);
+        await renderScanSummary(scans, "coach-scan-stats", "coach-scan-chart", "coach-scan-history", false, "coach-scan-compare", "coach");
         banner("Client scan saved.", "ok");
       } catch (err) {
         banner(friendlyError(err), "error");

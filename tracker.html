@@ -291,6 +291,22 @@
         </section>
 
         <section id="panel-scan" role="tabpanel" aria-labelledby="tab-scan" hidden>
+          <div class="panel methree-card">
+            <p class="tracker-kicker dark-kicker">Free 3D photo scan</p>
+            <h2>MeThreeSixty body scan</h2>
+            <p class="help-text">Take two phone photos — front and side — in the free MeThreeSixty app. Then log those 3D numbers here and, if you like, save private progress photos with this check-in.</p>
+            <ol class="methree-steps">
+              <li>Stand against a plain wall in fitted workout clothes, head to toe.</li>
+              <li>Take a front photo and a side photo in MeThreeSixty.</li>
+              <li>Come back here, choose MeThreeSixty 3D Scan, and enter the numbers.</li>
+            </ol>
+            <div class="store-row">
+              <a class="btn-tracker" href="https://apps.apple.com/us/app/methreesixty/id1472541261" target="_blank" rel="noopener noreferrer">MeThreeSixty on the App Store</a>
+              <a class="btn-tracker-dark" href="https://play.google.com/store/apps/details?id=com.sizestream.sah" target="_blank" rel="noopener noreferrer">MeThreeSixty on Google Play</a>
+            </div>
+            <button class="btn-tracker-line" id="use-methree-btn" type="button">Log a MeThreeSixty scan</button>
+          </div>
+
           <div class="panel">
             <h2>Latest check-in</h2>
             <div class="stat-grid" id="scan-stats"></div>
@@ -309,7 +325,8 @@
                   <div class="field">
                     <label for="scan-source">Scan source</label>
                     <select id="scan-source">
-                      <option value="manual">Manual / tape</option>
+                      <option value="methreesixty">MeThreeSixty 3D Scan</option>
+                      <option value="manual" selected>Manual / tape</option>
                       <option value="smart_scale">Smart scale</option>
                       <option value="inbody">InBody</option>
                       <option value="clinic_scan">Clinic scan</option>
@@ -361,6 +378,27 @@
                   <label for="scan-notes">Notes (optional)</label>
                   <textarea id="scan-notes" maxlength="400"></textarea>
                 </div>
+
+                <h3>Progress photos</h3>
+                <p class="help-text">Stand against a plain wall in fitted workout clothes, head to toe. Photos stay private.</p>
+                <div class="photo-grid">
+                  <div class="photo-card">
+                    <p class="photo-title">Front Photo</p>
+                    <label class="photo-pick" for="scan-front-photo">Take or choose photo</label>
+                    <input id="scan-front-photo" type="file" accept="image/*" capture="environment">
+                    <img id="scan-front-preview" class="photo-preview" alt="Front photo preview" hidden>
+                    <button class="text-btn" id="scan-front-clear" type="button" hidden>Clear</button>
+                  </div>
+                  <div class="photo-card">
+                    <p class="photo-title">Side Photo</p>
+                    <label class="photo-pick" for="scan-side-photo">Take or choose photo</label>
+                    <input id="scan-side-photo" type="file" accept="image/*" capture="environment">
+                    <img id="scan-side-preview" class="photo-preview" alt="Side photo preview" hidden>
+                    <button class="text-btn" id="scan-side-clear" type="button" hidden>Clear</button>
+                  </div>
+                </div>
+                <p class="privacy-note">Your photos are stored privately — visible only to you and Coach Jamie.</p>
+
                 <div class="btn-row-tracker">
                   <button class="btn-tracker-dark" id="navy-btn" type="button">Estimate with US Navy method</button>
                   <button class="btn-tracker" type="submit">Save check-in</button>
@@ -371,6 +409,7 @@
 
             <div class="panel">
               <h2>History</h2>
+              <div id="scan-compare" class="compare-card" hidden></div>
               <div id="scan-history"></div>
             </div>
           </div>
@@ -425,6 +464,7 @@
               <h2>Body scan history</h2>
               <div class="stat-grid" id="coach-scan-stats"></div>
               <div class="chart-wrap" id="coach-scan-chart"></div>
+              <div id="coach-scan-compare" class="compare-card" hidden></div>
               <div id="coach-scan-history"></div>
               <button class="btn-tracker" id="coach-log-scan-btn" type="button" style="margin-top:12px">Log a body scan for this client</button>
               <form id="coach-scan-form" hidden style="margin-top:12px">
@@ -433,7 +473,8 @@
                   <div class="field">
                     <label for="coach-scan-source">Scan source</label>
                     <select id="coach-scan-source">
-                      <option value="manual">Manual / tape</option>
+                      <option value="methreesixty">MeThreeSixty 3D Scan</option>
+                      <option value="manual" selected>Manual / tape</option>
                       <option value="smart_scale">Smart scale</option>
                       <option value="inbody">InBody</option>
                       <option value="clinic_scan">Clinic scan</option>
@@ -450,6 +491,25 @@
                   <div class="field"><label for="coach-scan-chest">Chest (in)</label><input id="coach-scan-chest" type="number" min="1" step="0.1"></div>
                 </div>
                 <div class="field"><label for="coach-scan-notes">Notes</label><textarea id="coach-scan-notes" maxlength="400"></textarea></div>
+                <h3>Progress photos</h3>
+                <p class="help-text">Stand against a plain wall in fitted workout clothes, head to toe.</p>
+                <div class="photo-grid">
+                  <div class="photo-card">
+                    <p class="photo-title">Front Photo</p>
+                    <label class="photo-pick" for="coach-scan-front-photo">Take or choose photo</label>
+                    <input id="coach-scan-front-photo" type="file" accept="image/*" capture="environment">
+                    <img id="coach-scan-front-preview" class="photo-preview" alt="Client front photo preview" hidden>
+                    <button class="text-btn" id="coach-scan-front-clear" type="button" hidden>Clear</button>
+                  </div>
+                  <div class="photo-card">
+                    <p class="photo-title">Side Photo</p>
+                    <label class="photo-pick" for="coach-scan-side-photo">Take or choose photo</label>
+                    <input id="coach-scan-side-photo" type="file" accept="image/*" capture="environment">
+                    <img id="coach-scan-side-preview" class="photo-preview" alt="Client side photo preview" hidden>
+                    <button class="text-btn" id="coach-scan-side-clear" type="button" hidden>Clear</button>
+                  </div>
+                </div>
+                <p class="privacy-note">Your photos are stored privately — visible only to you and Coach Jamie.</p>
                 <button class="btn-tracker" type="submit">Save client scan</button>
               </form>
             </div>
