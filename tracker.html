@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Food &amp; Body Tracker | Coach Jamie Souther</title>
+  <meta name="description" content="Private food, macro, and body scan check-in for Coach Jamie Souther’s training clients.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#141216">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://jamsouther-76.github.io/coach-jamie/tracker.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/tracker.css">
+</head>
+<body class="tracker-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap tracker-header-inner">
+      <a class="brand" href="index.html">
+        <span class="monogram" aria-hidden="true">J</span>
+        <span class="brand-name">Coach Jamie</span>
+        <span class="visually-hidden">Back to Coach Jamie Souther</span>
+      </a>
+      <div class="tracker-header-actions">
+        <a class="tracker-back" href="index.html">Back to Coach Jamie</a>
+        <button class="tracker-signout" id="sign-out-btn" type="button" hidden>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="tracker-hero">
+    <div class="wrap">
+      <p class="tracker-kicker">Where Faith Meets Fitness</p>
+      <h1>Food &amp; Body Tracker</h1>
+      <p>Log meals, watch your macros, and keep a gentle record of scans and measurements. Small, faithful steps add up.</p>
+    </div>
+  </section>
+
+  <main id="main" class="tracker-main">
+    <div class="wrap">
+      <div id="global-banner" class="banner" role="status" aria-live="polite"></div>
+
+      <section id="auth-shell" class="auth-shell" aria-labelledby="auth-title">
+        <div class="auth-card">
+          <div class="auth-toggle" role="tablist" aria-label="Account">
+            <button type="button" id="tab-signin" role="tab" aria-selected="true">Sign In</button>
+            <button type="button" id="tab-signup" role="tab" aria-selected="false">Create Account</button>
+          </div>
+          <h2 id="auth-title">Welcome back</h2>
+          <p class="auth-lead" id="auth-lead">Sign in to log today’s meals and check-ins.</p>
+
+          <form id="auth-form" novalidate>
+            <div class="field" id="name-field" hidden>
+              <label for="full-name">Full name</label>
+              <input id="full-name" name="full_name" type="text" autocomplete="name" maxlength="80">
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field" id="password-field">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required>
+            </div>
+            <button class="btn-tracker" id="auth-submit" type="submit">Sign In</button>
+          </form>
+          <button class="text-btn" id="forgot-btn" type="button">Forgot password?</button>
+        </div>
+      </section>
+
+      <section id="recovery-shell" class="recovery-shell" hidden aria-labelledby="recovery-title">
+        <div class="auth-card">
+          <h2 id="recovery-title">Choose a new password</h2>
+          <p class="auth-lead">Enter a new password for your tracker account.</p>
+          <form id="recovery-form">
+            <div class="field">
+              <label for="new-password">New password</label>
+              <input id="new-password" type="password" autocomplete="new-password" minlength="6" required>
+            </div>
+            <button class="btn-tracker" type="submit">Save password</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="app-shell" class="app-shell" hidden>
+        <div class="welcome-bar">
+          <div>
+            <strong id="welcome-name">Welcome</strong>
+            <p class="muted" id="welcome-email"></p>
+          </div>
+          <p class="muted" id="goal-note-display"></p>
+        </div>
+
+        <div class="tabs" id="main-tabs" role="tablist" aria-label="Tracker sections">
+          <button class="tab-btn" type="button" role="tab" id="tab-food" aria-controls="panel-food" aria-selected="true">Food &amp; Macros</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-scan" aria-controls="panel-scan" aria-selected="false">Body Scan</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-coach" aria-controls="panel-coach" aria-selected="false" hidden>Coach View</button>
+        </div>
+
+        <section id="panel-food" role="tabpanel" aria-labelledby="tab-food">
+          <div class="panel">
+            <h2>Today’s fuel</h2>
+            <div class="date-bar">
+              <button class="day-btn" id="prev-day" type="button" aria-label="Previous day">‹</button>
+              <div class="field" style="margin:0">
+                <label for="log-date">Date</label>
+                <input id="log-date" type="date">
+              </div>
+              <button class="day-btn" id="next-day" type="button" aria-label="Next day">›</button>
+              <button class="btn-tracker-line today-btn" id="today-btn" type="button">Today</button>
+            </div>
+            <div class="macro-grid" id="macro-dashboard"></div>
+          </div>
+
+          <div class="tracker-layout">
+            <div>
+              <div class="panel">
+                <h2>Quick-add foods</h2>
+                <p class="help-text">Search the everyday list, choose a serving, then log it in one tap.</p>
+                <div class="search-row">
+                  <label class="visually-hidden" for="food-search">Search foods</label>
+                  <input class="search-input" id="food-search" type="search" placeholder="Search chicken, oats, yogurt…">
+                </div>
+                <div class="form-grid two">
+                  <div class="field">
+                    <label for="quick-meal">Meal</label>
+                    <select id="quick-meal">
+                      <option value="breakfast">Breakfast</option>
+                      <option value="lunch">Lunch</option>
+                      <option value="dinner">Dinner</option>
+                      <option value="snack">Snack</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="custom-mult">Custom multiplier</label>
+                    <input id="custom-mult" type="number" min="0.1" max="10" step="0.1" value="1">
+                  </div>
+                </div>
+                <div class="mult-row" id="mult-row" role="group" aria-label="Serving multiplier">
+                  <button class="mult-btn" type="button" data-mult="0.5">0.5x</button>
+                  <button class="mult-btn" type="button" data-mult="1" aria-pressed="true">1x</button>
+                  <button class="mult-btn" type="button" data-mult="1.5">1.5x</button>
+                  <button class="mult-btn" type="button" data-mult="2">2x</button>
+                </div>
+                <div class="food-list" id="food-library"></div>
+                <div class="btn-row-tracker">
+                  <button class="btn-tracker" id="quick-log-btn" type="button">Log selected food</button>
+                  <button class="btn-tracker-line" id="prefill-btn" type="button">Prefill custom form</button>
+                </div>
+              </div>
+
+              <div class="panel">
+                <h2>Custom food</h2>
+                <form id="custom-food-form">
+                  <div class="form-grid two">
+                    <div class="field">
+                      <label for="custom-meal">Meal</label>
+                      <select id="custom-meal" required>
+                        <option value="breakfast">Breakfast</option>
+                        <option value="lunch">Lunch</option>
+                        <option value="dinner">Dinner</option>
+                        <option value="snack">Snack</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="custom-serving">Serving size</label>
+                      <input id="custom-serving" type="text" maxlength="80" placeholder="1 cup, 4 oz…">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="custom-name">Food name</label>
+                    <input id="custom-name" type="text" maxlength="120" required>
+                  </div>
+                  <div class="form-grid three">
+                    <div class="field">
+                      <label for="custom-cal">Calories</label>
+                      <input id="custom-cal" type="number" min="0" step="0.1" required>
+                    </div>
+                    <div class="field">
+                      <label for="custom-protein">Protein (g)</label>
+                      <input id="custom-protein" type="number" min="0" step="0.1" required>
+                    </div>
+                    <div class="field">
+                      <label for="custom-carbs">Carbs (g)</label>
+                      <input id="custom-carbs" type="number" min="0" step="0.1" required>
+                    </div>
+                    <div class="field">
+                      <label for="custom-fat">Fat (g)</label>
+                      <input id="custom-fat" type="number" min="0" step="0.1" required>
+                    </div>
+                    <div class="field">
+                      <label for="custom-fiber">Fiber (g)</label>
+                      <input id="custom-fiber" type="number" min="0" step="0.1" value="0">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="custom-notes">Notes (optional)</label>
+                    <textarea id="custom-notes" maxlength="400"></textarea>
+                  </div>
+                  <button class="btn-tracker" type="submit">Add to today’s log</button>
+                </form>
+              </div>
+            </div>
+
+            <div>
+              <div class="panel">
+                <h2>Daily log</h2>
+                <div id="daily-log"></div>
+              </div>
+
+              <div class="panel">
+                <h2>Macro goals</h2>
+                <p class="help-text">These targets belong to you. Coach Jamie can also set them with you.</p>
+                <form id="goals-form">
+                  <div class="form-grid two">
+                    <div class="field">
+                      <label for="goal-cal">Calories</label>
+                      <input id="goal-cal" type="number" min="800" max="8000" required>
+                    </div>
+                    <div class="field">
+                      <label for="goal-protein">Protein (g)</label>
+                      <input id="goal-protein" type="number" min="20" max="500" required>
+                    </div>
+                    <div class="field">
+                      <label for="goal-carbs">Carbs (g)</label>
+                      <input id="goal-carbs" type="number" min="0" max="800" required>
+                    </div>
+                    <div class="field">
+                      <label for="goal-fat">Fat (g)</label>
+                      <input id="goal-fat" type="number" min="10" max="300" required>
+                    </div>
+                    <div class="field">
+                      <label for="profile-height">Height (inches)</label>
+                      <input id="profile-height" type="number" min="36" max="96" step="0.1">
+                    </div>
+                    <div class="field">
+                      <label for="profile-sex">Sex (for estimates)</label>
+                      <select id="profile-sex">
+                        <option value="">Prefer not to say</option>
+                        <option value="female">Female</option>
+                        <option value="male">Male</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button class="btn-tracker" type="submit">Save my targets</button>
+                </form>
+
+                <details class="drawer">
+                  <summary>Optional macro calculator</summary>
+                  <p class="help-text">A simple starting point from body weight and goal. Adjust with Coach Jamie as needed.</p>
+                  <form id="calc-form">
+                    <div class="form-grid two">
+                      <div class="field">
+                        <label for="calc-weight">Weight (lbs)</label>
+                        <input id="calc-weight" type="number" min="70" max="500" step="0.1">
+                      </div>
+                      <div class="field">
+                        <label for="calc-age">Age</label>
+                        <input id="calc-age" type="number" min="16" max="90">
+                      </div>
+                      <div class="field">
+                        <label for="calc-activity">Activity</label>
+                        <select id="calc-activity">
+                          <option value="1.3">Mostly seated</option>
+                          <option value="1.45" selected>Light training</option>
+                          <option value="1.6">Training 3–5 days</option>
+                          <option value="1.75">Hard training</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="calc-goal">Goal</label>
+                        <select id="calc-goal">
+                          <option value="lose">Lose fat steadily</option>
+                          <option value="maintain" selected>Maintain</option>
+                          <option value="gain">Build muscle</option>
+                        </select>
+                      </div>
+                    </div>
+                    <button class="btn-tracker-dark" type="submit">Fill targets from calculator</button>
+                  </form>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-scan" role="tabpanel" aria-labelledby="tab-scan" hidden>
+          <div class="panel">
+            <h2>Latest check-in</h2>
+            <div class="stat-grid" id="scan-stats"></div>
+            <div class="chart-wrap" id="scan-chart"></div>
+          </div>
+
+          <div class="tracker-layout">
+            <div class="panel">
+              <h2>Body scan check-in</h2>
+              <form id="scan-form">
+                <div class="form-grid two">
+                  <div class="field">
+                    <label for="scan-date">Date</label>
+                    <input id="scan-date" type="date" required>
+                  </div>
+                  <div class="field">
+                    <label for="scan-source">Scan source</label>
+                    <select id="scan-source">
+                      <option value="manual">Manual / tape</option>
+                      <option value="smart_scale">Smart scale</option>
+                      <option value="inbody">InBody</option>
+                      <option value="clinic_scan">Clinic scan</option>
+                      <option value="navy_estimate">Navy estimate</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="scan-weight">Weight (lbs)</label>
+                    <input id="scan-weight" type="number" min="1" step="0.1">
+                  </div>
+                  <div class="field">
+                    <label for="scan-bf">Body fat %</label>
+                    <input id="scan-bf" type="number" min="2" max="75" step="0.1">
+                  </div>
+                  <div class="field">
+                    <label for="scan-muscle">Skeletal muscle mass (lbs)</label>
+                    <input id="scan-muscle" type="number" min="1" step="0.1">
+                  </div>
+                  <div class="field">
+                    <label for="scan-bmi">BMI</label>
+                    <input id="scan-bmi" type="number" min="1" step="0.1">
+                  </div>
+                  <div class="field">
+                    <label for="scan-water">Water %</label>
+                    <input id="scan-water" type="number" min="10" max="90" step="0.1">
+                  </div>
+                  <div class="field">
+                    <label for="scan-visceral">Visceral fat</label>
+                    <input id="scan-visceral" type="number" min="0" step="0.1">
+                  </div>
+                  <div class="field">
+                    <label for="scan-metage">Metabolic age</label>
+                    <input id="scan-metage" type="number" min="10" max="120" step="1">
+                  </div>
+                </div>
+
+                <h3>Tape measurements (inches)</h3>
+                <div class="form-grid two">
+                  <div class="field"><label for="scan-neck">Neck</label><input id="scan-neck" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="scan-chest">Chest</label><input id="scan-chest" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="scan-waist">Waist</label><input id="scan-waist" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="scan-hips">Hips</label><input id="scan-hips" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="scan-rarm">Right arm</label><input id="scan-rarm" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="scan-larm">Left arm</label><input id="scan-larm" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="scan-rthigh">Right thigh</label><input id="scan-rthigh" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="scan-lthigh">Left thigh</label><input id="scan-lthigh" type="number" min="1" step="0.1"></div>
+                </div>
+                <div class="field">
+                  <label for="scan-notes">Notes (optional)</label>
+                  <textarea id="scan-notes" maxlength="400"></textarea>
+                </div>
+                <div class="btn-row-tracker">
+                  <button class="btn-tracker-dark" id="navy-btn" type="button">Estimate with US Navy method</button>
+                  <button class="btn-tracker" type="submit">Save check-in</button>
+                </div>
+                <p class="help-text">The Navy estimate uses height, sex, neck, waist, and hips for women. It is a tape estimate, not a medical scan. Save your height and sex in Macro Goals first.</p>
+              </form>
+            </div>
+
+            <div class="panel">
+              <h2>History</h2>
+              <div id="scan-history"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-coach" role="tabpanel" aria-labelledby="tab-coach" hidden>
+          <div class="panel">
+            <h2>Client roster</h2>
+            <div class="field">
+              <label for="client-search">Search clients</label>
+              <input id="client-search" type="search" placeholder="Name or email">
+            </div>
+            <div class="client-list" id="client-list"></div>
+          </div>
+
+          <div id="coach-detail" hidden>
+            <div class="panel">
+              <h2 id="coach-client-name">Client</h2>
+              <p class="muted" id="coach-client-email"></p>
+              <form id="coach-goals-form">
+                <div class="form-grid two">
+                  <div class="field"><label for="coach-cal">Calories</label><input id="coach-cal" type="number" min="800" max="8000" required></div>
+                  <div class="field"><label for="coach-protein">Protein (g)</label><input id="coach-protein" type="number" min="20" max="500" required></div>
+                  <div class="field"><label for="coach-carbs">Carbs (g)</label><input id="coach-carbs" type="number" min="0" max="800" required></div>
+                  <div class="field"><label for="coach-fat">Fat (g)</label><input id="coach-fat" type="number" min="10" max="300" required></div>
+                </div>
+                <div class="field">
+                  <label for="coach-goal-note">Goal note</label>
+                  <textarea id="coach-goal-note" maxlength="400"></textarea>
+                </div>
+                <button class="btn-tracker" type="submit">Save client targets</button>
+              </form>
+            </div>
+
+            <div class="panel">
+              <h2>Food log</h2>
+              <div class="date-bar">
+                <button class="day-btn" id="coach-prev-day" type="button" aria-label="Previous day">‹</button>
+                <div class="field" style="margin:0">
+                  <label for="coach-log-date">Date</label>
+                  <input id="coach-log-date" type="date">
+                </div>
+                <button class="day-btn" id="coach-next-day" type="button" aria-label="Next day">›</button>
+                <button class="btn-tracker-line today-btn" id="coach-today-btn" type="button">Today</button>
+              </div>
+              <div id="coach-food-log"></div>
+              <h3 style="margin-top:16px">7-day macro summary</h3>
+              <div id="coach-week-summary"></div>
+            </div>
+
+            <div class="panel">
+              <h2>Body scan history</h2>
+              <div class="stat-grid" id="coach-scan-stats"></div>
+              <div class="chart-wrap" id="coach-scan-chart"></div>
+              <div id="coach-scan-history"></div>
+              <button class="btn-tracker" id="coach-log-scan-btn" type="button" style="margin-top:12px">Log a body scan for this client</button>
+              <form id="coach-scan-form" hidden style="margin-top:12px">
+                <div class="form-grid two">
+                  <div class="field"><label for="coach-scan-date">Date</label><input id="coach-scan-date" type="date" required></div>
+                  <div class="field">
+                    <label for="coach-scan-source">Scan source</label>
+                    <select id="coach-scan-source">
+                      <option value="manual">Manual / tape</option>
+                      <option value="smart_scale">Smart scale</option>
+                      <option value="inbody">InBody</option>
+                      <option value="clinic_scan">Clinic scan</option>
+                      <option value="navy_estimate">Navy estimate</option>
+                    </select>
+                  </div>
+                  <div class="field"><label for="coach-scan-weight">Weight (lbs)</label><input id="coach-scan-weight" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="coach-scan-bf">Body fat %</label><input id="coach-scan-bf" type="number" min="2" max="75" step="0.1"></div>
+                  <div class="field"><label for="coach-scan-muscle">Muscle mass (lbs)</label><input id="coach-scan-muscle" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="coach-scan-bmi">BMI</label><input id="coach-scan-bmi" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="coach-scan-waist">Waist (in)</label><input id="coach-scan-waist" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="coach-scan-hips">Hips (in)</label><input id="coach-scan-hips" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="coach-scan-neck">Neck (in)</label><input id="coach-scan-neck" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="coach-scan-chest">Chest (in)</label><input id="coach-scan-chest" type="number" min="1" step="0.1"></div>
+                </div>
+                <div class="field"><label for="coach-scan-notes">Notes</label><textarea id="coach-scan-notes" maxlength="400"></textarea></div>
+                <button class="btn-tracker" type="submit">Save client scan</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="tracker-footer">
+    <div class="wrap footer-inner">
+      <p class="verse">“Your body is a temple” <span class="verse-ref">(1 Cor 6:19)</span></p>
+      <p>Coach Jamie Souther · Personal Trainer · Greer, Taylors, Campobello &amp; Inman, SC</p>
+      <p><a href="index.html">Back to Coach Jamie</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script src="js/tracker.js"></script>
+</body>
+</html>
