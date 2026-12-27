@@ -113,7 +113,9 @@
     compareView: {
       client: { pose: "front" },
       coach: { pose: "front" }
-    }
+    },
+    scanner: null,
+    scannerBusy: false
   };
 
   var PHOTO_BUCKET = "body-scan-photos";
@@ -241,6 +243,7 @@
 
   function selectTab(name) {
     banner("");
+    closeScanner();
     ["food", "scan", "coach"].forEach(function (key) {
       var selected = key === name;
       $("tab-" + key).setAttribute("aria-selected", selected ? "true" : "false");
@@ -1116,6 +1119,149 @@
     }
   }
 
+  function nutrientValue(nutriments, servingKey, hundredKey) {
+    if (!nutriments) return { value: 0, per: "100g" };
+    if (nutriments[servingKey] != null && nutriments[servingKey] !== "") {
+      return { value: num(nutriments[servingKey], 0), per: "serving" };
+    }
+    return { value: num(nutriments[hundredKey], 0), per: "100g" };
+  }
+
+  function setBarcodeNote(message, show) {
+    var note = $("barcode-fill-note");
+    note.hidden = !show;
+    note.textContent = message || "";
+  }
+
+  async function stopScanner() {
+    var scanner = state.scanner;
+    state.scanner = null;
+    if (!scanner) return;
+    try {
+      if (scanner.isScanning) await scanner.stop();
+    } catch (err) {
+      /* Camera may already be closed. */
+    }
+    try {
+      scanner.clear();
+    } catch (err) {
+      /* Reader node may already be empty. */
+    }
+  }
+
+  async function closeScanner() {
+    $("scanner-modal").hidden = true;
+    await stopScanner();
+    state.scannerBusy = false;
+  }
+
+  async function startScanner() {
+    $("scanner-status").textContent = "Starting camera…";
+    if (!window.Html5Qrcode) {
+      $("scanner-status").textContent = "Camera scanner could not load. Type the barcode number below.";
+      return;
+    }
+    await stopScanner();
+    var formats = window.Html5QrcodeSupportedFormats || {};
+    var scanner = new Html5Qrcode("barcode-reader", {
+      formatsToSupport: [formats.UPC_A, formats.UPC_E, formats.EAN_13, formats.EAN_8].filter(function (value) {
+        return value != null;
+      }),
+      verbose: false
+    });
+    state.scanner = scanner;
+    try {
+      await scanner.start(
+        { facingMode: "environment" },
+        { fps: 8, qrbox: { width: 240, height: 120 } },
+        function (decoded) {
+          if (state.scannerBusy) return;
+          handleBarcode(decoded);
+        },
+        function () {}
+      );
+      $("scanner-status").textContent = "Hold the barcode steady in the frame.";
+    } catch (err) {
+      await stopScanner();
+      $("scanner-status").textContent = "Camera unavailable. Type the barcode number below.";
+    }
+  }
+
+  async function openScanner() {
+    $("scanner-modal").hidden = false;
+    $("manual-barcode").value = "";
+    await startScanner();
+    $("manual-barcode").focus();
+  }
+
+  function fillCustomFoodFromProduct(product, code) {
+    var nutriments = product.nutriments || {};
+    var calories = nutrientValue(nutriments, "energy-kcal_serving", "energy-kcal_100g");
+    var protein = nutrientValue(nutriments, "proteins_serving", "proteins_100g");
+    var carbs = nutrientValue(nutriments, "carbohydrates_serving", "carbohydrates_100g");
+    var fat = nutrientValue(nutriments, "fat_serving", "fat_100g");
+    var fiber = nutrientValue(nutriments, "fiber_serving", "fiber_100g");
+    var perServing = [calories, protein, carbs, fat, fiber].some(function (item) {
+      return item.per === "serving";
+    });
+    var name = product.product_name || "Scanned food";
+    if (product.brands) name += " (" + product.brands + ")";
+    $("custom-meal").value = $("quick-meal").value || "snack";
+    $("custom-name").value = name.slice(0, 120);
+    $("custom-serving").value = perServing ? product.serving_size || "1 serving" : "100 g";
+    $("custom-cal").value = round1(calories.value);
+    $("custom-protein").value = round1(protein.value);
+    $("custom-carbs").value = round1(carbs.value);
+    $("custom-fat").value = round1(fat.value);
+    $("custom-fiber").value = round1(fiber.value);
+    var basis = perServing ? "per serving" : "per 100g";
+    $("custom-notes").value = "Barcode " + code + " · values " + basis + ". Adjust servings if needed.";
+    setBarcodeNote("Filled from barcode " + code + ". Values are " + basis + ". Adjust servings, then tap Add to today’s log.", true);
+  }
+
+  async function lookupBarcode(rawCode) {
+    var code = String(rawCode || "").replace(/\s+/g, "");
+    if (!code) throw new Error("Enter a barcode number first.");
+    var res = await fetch(
+      "https://world.openfoodfacts.org/api/v2/product/" +
+        encodeURIComponent(code) +
+        ".json?fields=product_name,brands,serving_size,nutriments"
+    );
+    if (!res.ok) throw new Error("Could not reach the food database. Please try again.");
+    var data = await res.json();
+    if (!data || data.status !== 1 || !data.product) {
+      $("custom-name").value = "";
+      $("custom-serving").value = "";
+      $("custom-cal").value = "";
+      $("custom-protein").value = "";
+      $("custom-carbs").value = "";
+      $("custom-fat").value = "";
+      $("custom-fiber").value = "0";
+      $("custom-notes").value = "Barcode " + code;
+      setBarcodeNote("Product not found in database — you can type the label numbers below", true);
+      banner("Product not found in database — you can type the label numbers below", "info");
+      $("custom-food-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+      $("custom-name").focus({ preventScroll: true });
+      return;
+    }
+    fillCustomFoodFromProduct(data.product, code);
+    banner("Barcode found. Check the serving values, then add the food.", "ok");
+    $("custom-food-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  async function handleBarcode(code) {
+    if (state.scannerBusy) return;
+    state.scannerBusy = true;
+    try {
+      await closeScanner();
+      await lookupBarcode(code);
+    } catch (err) {
+      banner(friendlyError(err), "error");
+    } finally {
+      state.scannerBusy = false;
+    }
+  }
+
   function bind() {
     $("tab-signin").addEventListener("click", function () {
       setAuthMode("signin");
@@ -1184,6 +1330,7 @@
     });
 
     $("sign-out-btn").addEventListener("click", async function () {
+      await closeScanner();
       await sb.auth.signOut();
       state.user = null;
       state.profile = null;
@@ -1255,6 +1402,24 @@
         banner(friendlyError(err), "error");
       }
     });
+    $("scan-barcode-btn").addEventListener("click", function () {
+      openScanner();
+    });
+    $("scanner-close").addEventListener("click", function () {
+      closeScanner();
+    });
+    $("scanner-modal").addEventListener("click", function (event) {
+      if (event.target === $("scanner-modal")) closeScanner();
+    });
+    $("manual-barcode-form").addEventListener("submit", async function (event) {
+      event.preventDefault();
+      try {
+        await handleBarcode($("manual-barcode").value);
+      } catch (err) {
+        banner(friendlyError(err), "error");
+      }
+    });
+
     $("prefill-btn").addEventListener("click", function () {
       if (!state.selectedFood) {
         banner("Choose a food from the list first.", "error");

@@ -152,11 +152,13 @@
                 <div class="btn-row-tracker">
                   <button class="btn-tracker" id="quick-log-btn" type="button">Log selected food</button>
                   <button class="btn-tracker-line" id="prefill-btn" type="button">Prefill custom form</button>
+                  <button class="btn-tracker-dark" id="scan-barcode-btn" type="button">Scan Barcode</button>
                 </div>
               </div>
 
-              <div class="panel">
+              <div class="panel" id="custom-food-panel">
                 <h2>Custom food</h2>
+                <p class="help-text barcode-fill-note" id="barcode-fill-note" hidden></p>
                 <form id="custom-food-form">
                   <div class="form-grid two">
                     <div class="field">
@@ -527,7 +529,27 @@
     </div>
   </footer>
 
+  <div class="scanner-modal" id="scanner-modal" hidden>
+    <div class="scanner-dialog" role="dialog" aria-modal="true" aria-labelledby="scanner-title">
+      <div class="scanner-head">
+        <h2 id="scanner-title">Scan Barcode</h2>
+        <button class="icon-btn" id="scanner-close" type="button">Close</button>
+      </div>
+      <p class="help-text">Point the rear camera at a UPC or EAN barcode. If the camera is unavailable, type the number below.</p>
+      <div id="barcode-reader" class="barcode-reader"></div>
+      <p class="help-text" id="scanner-status">Starting camera…</p>
+      <form id="manual-barcode-form">
+        <div class="field">
+          <label for="manual-barcode">Barcode number</label>
+          <input id="manual-barcode" type="text" inputmode="numeric" autocomplete="off" maxlength="32" placeholder="0049000028904">
+        </div>
+        <button class="btn-tracker" type="submit">Look up barcode</button>
+      </form>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script src="js/tracker.js"></script>
 </body>
 </html>
