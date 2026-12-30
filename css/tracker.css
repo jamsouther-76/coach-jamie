@@ -1133,3 +1133,181 @@ body.tracker-page {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+
+/* Expanded food library, water tracker, and calorie estimates */
+.food-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.food-filter {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid #d9c3cf;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.food-filter[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+.food-filter:focus-visible,
+.library-food:focus-visible,
+.water-link:focus-visible {
+  outline: 3px solid var(--pink-ink);
+  outline-offset: 2px;
+}
+.food-restaurant-field { margin: 4px 0 0; }
+.food-results-count { color: var(--muted); font-size: 0.88rem; }
+#food-library { max-height: 480px; overscroll-behavior: contain; }
+.food-group-label {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--white);
+  color: var(--pink-ink);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 6px 2px;
+}
+.library-food {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  box-shadow: none;
+  border-color: #f0e0e8;
+  border-radius: 12px;
+  gap: 6px;
+  padding: 10px;
+}
+.library-food > span:first-child { display: block; min-width: 0; }
+.library-food strong { overflow-wrap: anywhere; }
+.library-food.is-selected,
+.library-food:hover { border-color: var(--pink); background: var(--blush); }
+.food-chip .food-macros,
+.food-macros,
+.log-item .food-macros,
+.meal-card > .food-macros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin-top: 5px;
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.food-macros > span,
+.food-chip .food-macros > span {
+  white-space: nowrap;
+  color: var(--ink);
+  font-size: inherit;
+}
+.food-macros b { font-weight: 700; }
+.food-chip .food-calories {
+  color: var(--pink-ink);
+  font-weight: 700;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+.library-food .food-serving { display: block; margin-top: 2px; }
+.log-item > div { min-width: 0; overflow-wrap: anywhere; }
+.selected-food-preview,
+.daily-totals,
+.coach-water {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--blush);
+  overflow-wrap: anywhere;
+}
+.daily-totals { margin: 0 0 12px; }
+.meal-card > .food-macros { margin-bottom: 6px; }
+
+.water-head,
+.needs-bar-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.water-head h2 { margin: 0; }
+.water-head .help-text { margin: 4px 0 0; }
+.water-count { font-size: 1.25rem; color: var(--pink-ink); }
+.water-glasses {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+  margin: 12px 0 6px;
+}
+.water-glasses span {
+  height: 16px;
+  border-radius: 5px;
+  background: var(--blush);
+  border: 1px solid #d9c3cf;
+}
+.water-glasses span.is-full { background: var(--pink-ink); border-color: var(--pink-ink); }
+.water-ounces { margin: 0 0 12px; }
+.water-actions { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 8px; }
+.water-actions button:disabled { opacity: 0.5; cursor: default; }
+.water-message { margin: 10px 0 0; }
+.water-message:empty { display: none; }
+
+.needs-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.needs-full { grid-column: 1 / -1; }
+#needs-form { padding-top: 8px; }
+#needs-form input,
+#needs-form select,
+#needs-plan,
+#food-restaurant {
+  font-size: 16px;
+  max-width: 100%;
+}
+.water-link {
+  padding: 8px 0;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--pink-ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-align: left;
+  cursor: pointer;
+}
+.needs-explainer {
+  margin-top: 16px;
+  padding: 14px;
+  background: var(--blush);
+  border-radius: 12px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.needs-explainer h3 { margin: 0 0 8px; }
+.needs-explainer ul { margin: 0; padding-left: 20px; }
+.needs-explainer li + li { margin-top: 8px; }
+.needs-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 14px 0; }
+@media (min-width: 1100px) {
+  .needs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.needs-card { border: 1px solid #ead7e1; border-radius: 12px; padding: 12px; min-width: 0; }
+.needs-card h4 { margin: 0 0 4px; font-size: 1rem; }
+.needs-calories { font-size: 1.5rem; font-weight: 700; color: var(--pink-ink); }
+.needs-calories span { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+.needs-bar-row { margin-top: 14px; }
+.needs-bar { background: #ead7e1; }
+.needs-bar.is-over > span { background: #9b145c; }
+.needs-bar-note { color: var(--muted); font-size: 0.88rem; margin-top: 3px; }
+.needs-disclaimer { margin-top: 16px; }
+@media (max-width: 360px) {
+  .needs-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .water-actions { grid-template-columns: minmax(0, 1fr); }
+}
