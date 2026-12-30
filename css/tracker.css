@@ -1012,3 +1012,94 @@ body.tracker-page {
     align-items: start;
   }
 }
+
+
+/* Coach Jamie's one-tap foods */
+.coach-goto-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 16px;
+}
+
+#coach-goto-mult {
+  margin: 0;
+}
+
+#coach-goto-mult .mult-btn {
+  flex: 1 1 0;
+  padding: 0 6px;
+}
+
+.coach-goto-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.coach-goto-chip {
+  min-height: 64px;
+  border-color: var(--blush);
+  overflow-wrap: anywhere;
+}
+
+.coach-goto-chip:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.coach-goto-chip:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.food-chip .coach-goto-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.86rem;
+}
+
+.food-chip .coach-goto-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.coach-goto-status {
+  margin: 0;
+  font-weight: 700;
+}
+
+.coach-goto-status:not(:empty) {
+  margin-bottom: 10px;
+}
+
+@media (min-width: 640px) {
+  .coach-goto-controls,
+  .coach-goto-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .coach-goto-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+#coach-goto-panel h2 {
+  margin-bottom: 8px;
+}
+
+.coach-goto-chip {
+  -webkit-tap-highlight-color: transparent;
+}
+.coach-goto-chip:active {
+  background: var(--blush);
+}

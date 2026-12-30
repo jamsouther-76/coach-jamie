@@ -92,6 +92,16 @@
     { name: "Kale, raw", serving: "1 cup", cal: 7, p: 1, c: 1, f: 0, fiber: 1 }
   ];
 
+  // Add or edit Coach Jamie's one-tap foods here. Use null for unknown values.
+  const COACH_GOTO_FOODS = [
+    { name: "Ryse Loaded Protein", serving: "1 scoop", cal: 149, p: 25, c: 4, f: 2.5, fiber: null, notes: "" },
+    { name: "Unicity Unimate Raspberry Pomegranate", serving: "", cal: 15, p: null, c: 3, f: null, fiber: null, notes: "May help reduce cravings; take ~15 min before meals." },
+    { name: "Unicity Balance", serving: "", cal: 15, p: null, c: 5, f: null, fiber: null, notes: "" },
+    { name: "Oikos Greek Yogurt", serving: "", cal: 130, p: 20, c: 6, f: 3, fiber: null, notes: "" },
+    { name: "Chobani Vanilla Coffee Creamer", serving: "", cal: 35, p: null, c: 5, f: 1.5, fiber: null, notes: "" },
+    { name: "Olipop", serving: "", cal: 40, p: null, c: null, f: null, fiber: null, notes: "" }
+  ];
+
   var state = {
     mode: "signin",
     user: null,
@@ -315,6 +325,31 @@
     return res.data || [];
   }
 
+  function loggedMacro(value) {
+    return value == null ? "—" : round1(num(value, 0)) + "g";
+  }
+
+  function scaledNutrient(value, mult) {
+    return value == null ? null : round1(value * mult);
+  }
+
+  function renderCoachGoToFoods() {
+    $("coach-goto-list").innerHTML = COACH_GOTO_FOODS.map(function (food, idx) {
+      var details = [];
+      if (food.serving) details.push(food.serving);
+      if (food.cal != null) details.push(food.cal + " cal");
+      if (food.p != null) details.push("P " + food.p + "g");
+      if (food.c != null) details.push("C " + food.c + "g");
+      if (food.f != null) details.push("F " + food.f + "g");
+      return (
+        '<button class="food-chip coach-goto-chip" type="button" data-goto-index="' + idx + '" aria-label="Log ' + escapeHtml(food.name + ', ' + details.join(', ')) + '">' +
+        "<span><strong>" + escapeHtml(food.name) + "</strong><span>" + escapeHtml(details.join(" · ")) + "</span>" +
+        (food.notes ? '<span class="coach-goto-note">' + escapeHtml(food.notes) + "</span>" : "") +
+        '</span><span class="coach-goto-add" aria-hidden="true">+</span></button>'
+      );
+    }).join("");
+  }
+
   function totalsFor(rows) {
     return rows.reduce(
       function (acc, row) {
@@ -389,16 +424,15 @@
                 escapeHtml(row.food_name) +
                 "</strong>" +
                 '<div class="log-macros">' +
-                escapeHtml(row.serving_size || "") +
-                " · " +
+                (row.serving_size ? escapeHtml(row.serving_size) + " · " : "") +
                 round1(num(row.calories, 0)) +
                 " cal · P " +
-                round1(num(row.protein_g, 0)) +
-                "g · C " +
-                round1(num(row.carbs_g, 0)) +
-                "g · F " +
-                round1(num(row.fat_g, 0)) +
-                "g</div></div>" +
+                loggedMacro(row.protein_g) +
+                " · C " +
+                loggedMacro(row.carbs_g) +
+                " · F " +
+                loggedMacro(row.fat_g) +
+                "</div></div>" +
                 '<button class="icon-btn" type="button" data-delete-food="' +
                 escapeHtml(row.id) +
                 '" aria-label="Delete ' +
@@ -459,12 +493,12 @@
   function scaledFood(food, mult) {
     return {
       food_name: food.name,
-      serving_size: (mult === 1 ? food.serving : mult + " × " + food.serving),
-      calories: round1(food.cal * mult),
-      protein_g: round1(food.p * mult),
-      carbs_g: round1(food.c * mult),
-      fat_g: round1(food.f * mult),
-      fiber_g: round1(food.fiber * mult)
+      serving_size: (mult === 1 ? (food.serving || "") : mult + " × " + (food.serving || "serving")),
+      calories: scaledNutrient(food.cal, mult),
+      protein_g: scaledNutrient(food.p, mult),
+      carbs_g: scaledNutrient(food.c, mult),
+      fat_g: scaledNutrient(food.f, mult),
+      fiber_g: scaledNutrient(food.fiber, mult)
     };
   }
 
@@ -476,7 +510,7 @@
   async function insertFood(entry) {
     var payload = {
       user_id: state.user.id,
-      log_date: state.selectedDate,
+      log_date: entry.log_date || state.selectedDate,
       meal_type: entry.meal_type,
       food_name: entry.food_name,
       serving_size: entry.serving_size || "",
@@ -484,11 +518,15 @@
       protein_g: entry.protein_g,
       carbs_g: entry.carbs_g,
       fat_g: entry.fat_g,
-      fiber_g: entry.fiber_g || 0,
+      fiber_g: entry.fiber_g === null ? null : (entry.fiber_g || 0),
       notes: entry.notes || ""
     };
     var res = await sb.from("food_logs").insert(payload);
     if (res.error) throw res.error;
+    if (entry.log_date && state.selectedDate !== entry.log_date) {
+      state.selectedDate = entry.log_date;
+      $("log-date").value = entry.log_date;
+    }
     await loadFoods();
     banner("Logged " + payload.food_name + ".", "ok");
   }
@@ -1031,8 +1069,8 @@
                 '</strong><div class="log-macros">' +
                 round1(num(row.calories, 0)) +
                 " cal · P " +
-                round1(num(row.protein_g, 0)) +
-                "g</div></div></div>"
+                loggedMacro(row.protein_g) +
+                "</div></div></div>"
               );
             })
             .join("")
@@ -1370,6 +1408,40 @@
       state.selectedDate = todayISO();
       $("log-date").value = state.selectedDate;
       await loadFoods();
+    });
+
+    var coachGoToSaving = false;
+    $("coach-goto-mult").addEventListener("click", function (event) {
+      var btn = event.target.closest("[data-goto-mult]");
+      if (!btn) return;
+      Array.prototype.forEach.call($("coach-goto-mult").querySelectorAll("[data-goto-mult]"), function (el) {
+        el.setAttribute("aria-pressed", el === btn ? "true" : "false");
+      });
+    });
+    $("coach-goto-list").addEventListener("click", async function (event) {
+      var btn = event.target.closest("[data-goto-index]");
+      if (!btn || coachGoToSaving) return;
+      var food = COACH_GOTO_FOODS[Number(btn.getAttribute("data-goto-index"))];
+      if (!food) return;
+      var buttons = $("coach-goto-list").querySelectorAll("[data-goto-index]");
+      coachGoToSaving = true;
+      Array.prototype.forEach.call(buttons, function (el) { el.disabled = true; });
+      try {
+        var selected = $("coach-goto-mult").querySelector('[aria-pressed="true"]');
+        var mult = selected ? num(selected.getAttribute("data-goto-mult"), 1) : 1;
+        var scaled = scaledFood(food, mult);
+        scaled.meal_type = $("coach-goto-meal").value;
+        scaled.notes = food.notes || "";
+        scaled.log_date = todayISO();
+        await insertFood(scaled);
+        $("coach-goto-status").textContent = "Added " + food.name + " to today’s log.";
+      } catch (err) {
+        $("coach-goto-status").textContent = friendlyError(err);
+        banner(friendlyError(err), "error");
+      } finally {
+        coachGoToSaving = false;
+        Array.prototype.forEach.call(buttons, function (el) { el.disabled = false; });
+      }
     });
 
     $("food-search").addEventListener("input", renderLibrary);
@@ -1710,6 +1782,7 @@
     bind();
     setAuthMode("signin");
     renderLibrary();
+    renderCoachGoToFoods();
     $("log-date").value = state.selectedDate;
 
     var hash = window.location.hash || "";
