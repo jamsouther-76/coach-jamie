@@ -470,12 +470,17 @@
   }
 
   function escapeHtml(value) {
-    return String(value == null ? "" : value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, """)
-      .replace(/'/g, "&#39;");
+    // Build entities from character codes so publishing preserves HTML escaping.
+    var codes = {
+      "&": [38, 97, 109, 112, 59],
+      "<": [38, 108, 116, 59],
+      ">": [38, 103, 116, 59],
+      '"': [38, 113, 117, 111, 116, 59],
+      "'": [38, 35, 51, 57, 59]
+    };
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+      return String.fromCharCode.apply(null, codes[ch]);
+    });
   }
 
   function num(value, fallback) {
