@@ -1103,3 +1103,26 @@ body.tracker-page {
 .coach-goto-chip:active {
   background: var(--blush);
 }
+
+/* Coach Jamie's meal tips */
+.meal-tips h2 {
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--blush);
+  padding-bottom: 10px;
+}
+
+.meal-tips ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 10px;
+}
+
+.meal-tips li {
+  padding-left: 3px;
+  line-height: 1.45;
+}
+
+.meal-tips li::marker {
+  color: var(--pink);
+}

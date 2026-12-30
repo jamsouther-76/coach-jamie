@@ -99,7 +99,33 @@
     { name: "Unicity Balance", serving: "", cal: 15, p: null, c: 5, f: null, fiber: null, notes: "" },
     { name: "Oikos Greek Yogurt", serving: "", cal: 130, p: 20, c: 6, f: 3, fiber: null, notes: "" },
     { name: "Chobani Vanilla Coffee Creamer", serving: "", cal: 35, p: null, c: 5, f: 1.5, fiber: null, notes: "" },
-    { name: "Olipop", serving: "", cal: 40, p: null, c: null, f: null, fiber: null, notes: "" }
+    { name: "Olipop", serving: "", cal: 40, p: null, c: null, f: null, fiber: null, notes: "" },
+    // Nutrition sources for the meal-planning foods below.
+    // Annie's: calories, protein, and fat from Coach Jamie; carbs and fiber from Annie's official label,
+    // matching 280 cal, 15 g protein, and 4 g fat:
+    // https://www.annies.com/products/super-mac-shapes-real-aged-cheddar
+    // USDA FoodData Central (https://fdc.nal.usda.gov/food-details/<FDC ID>/nutrients):
+    // 171477 chicken breast, roasted: 6 oz cooked (1 oz = 28.35 g).
+    // 169967 broccoli, cooked: 1 cup chopped = 156 g; used as the closest USDA value for oven-roasted broccoli.
+    // 173573 avocado oil: 1 tsp = 4.5 g.
+    // 168483 sweet potato, baked: 1 medium = 114 g.
+    // 173410 butter, salted: 1 pat = 5 g.
+    // 169249 green leaf lettuce: 2 cups shredded = 72 g.
+    // 173420 feta: 1 oz.
+    // 171417 vinegar and oil dressing: 1 Tbsp = 16 g.
+    // 2634171 Mezzetta Kalamata pitted Greek olives (USDA branded label data): 4 olives = 35 cal,
+    //        0 g protein, 3 g carbs, 3 g fat, 2 g fiber; scaled to 5 olives.
+    // 172182 cottage cheese, low-fat 2%: 1/2 cup = 113 g.
+    // 169238 kale, cooked: 1 cup = 118 g; used as the closest USDA value for wilted/sautéed kale.
+    // Totals are calculated from unrounded values; calories are rounded to whole numbers and grams to 0.1 g.
+    { name: "Annie's Protein Mac & Cheese", serving: "1 serving", cal: 280, p: 15, c: 45, f: 4, fiber: 6, notes: "" },
+    { name: "Chicken Breast, baked", serving: "6 oz cooked", cal: 281, p: 52.8, c: 0, f: 6.1, fiber: 0, notes: "" },
+    { name: "Broccoli, oven-roasted with avocado oil", serving: "1 cup, with ~1 tsp avocado oil", cal: 94, p: 3.7, c: 11.2, f: 5.1, fiber: 5.1, notes: "" },
+    { name: "Sweet Potato, baked", serving: "1 medium", cal: 103, p: 2.3, c: 23.6, f: 0.2, fiber: 3.8, notes: "" },
+    { name: "Real Butter", serving: "1 pat (~1 tsp)", cal: 36, p: 0, c: 0, f: 4.1, fiber: 0, notes: "" },
+    { name: "Small Greek Salad", serving: "2 cups greens, 1 oz feta, 5 Kalamata olives, 1 Tbsp oil & vinegar dressing", cal: 202, p: 5, c: 7.3, f: 18, fiber: 3.4, notes: "" },
+    { name: "Cottage Cheese, low-fat", serving: "1/2 cup (2% milkfat)", cal: 92, p: 11.8, c: 5.4, f: 2.6, fiber: 0, notes: "" },
+    { name: "Kale, wilted/sautéed", serving: "1 cup, with ~1 tsp avocado oil", cal: 82, p: 3.5, c: 6.3, f: 5.9, fiber: 4.7, notes: "" }
   ];
 
   var state = {
