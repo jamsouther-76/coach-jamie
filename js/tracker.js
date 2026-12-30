@@ -470,17 +470,12 @@
   }
 
   function escapeHtml(value) {
-    // Build entities from character codes so publishing preserves HTML escaping.
-    var codes = {
-      "&": [38, 97, 109, 112, 59],
-      "<": [38, 108, 116, 59],
-      ">": [38, 103, 116, 59],
-      '"': [38, 113, 117, 111, 116, 59],
-      "'": [38, 35, 51, 57, 59]
-    };
-    return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
-      return String.fromCharCode.apply(null, codes[ch]);
-    });
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
+      .replace(/"/g, """)
+      .replace(/'/g, "&#39;");
   }
 
   function num(value, fallback) {
@@ -1324,7 +1319,7 @@
     var afterPath = pose === "side" ? after.side_photo_path : after.front_photo_path;
     el.hidden = false;
     el.innerHTML =
-      "<h3>Before & After</h3>" +
+      "<h3>Before &amp; After</h3>" +
       '<p class="help-text">Compare two check-ins with progress photos.</p>' +
       '<div class="form-grid two">' +
       '<div class="field"><label for="' + compareId + '-before">Before</label><select id="' + compareId + '-before" data-compare-before="' + kind + '">' +
