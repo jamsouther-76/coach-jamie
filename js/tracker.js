@@ -89,7 +89,287 @@
     { name: "Zucchini", serving: "1 cup", cal: 20, p: 1, c: 4, f: 0, fiber: 1 },
     { name: "Cauliflower", serving: "1 cup", cal: 27, p: 2, c: 5, f: 0, fiber: 2 },
     { name: "Brussels sprouts", serving: "1 cup", cal: 56, p: 4, c: 11, f: 0.8, fiber: 4 },
-    { name: "Kale, raw", serving: "1 cup", cal: 7, p: 1, c: 1, f: 0, fiber: 1 }
+    { name: "Kale, raw", serving: "1 cup", cal: 7, p: 1, c: 1, f: 0, fiber: 1 },
+    // Expanded food library nutrition sources, checked December 29, 2026.
+    // USDA FoodData Central: https://fdc.nal.usda.gov/food-details/<FDC ID>/nutrients (SR Legacy, FNDDS survey, and branded label data).
+    // CFA = Chick-fil-A: https://www.chick-fil-a.com/nutrition-allergens
+    // Five Guys: https://www.fiveguys.com/wp-content/uploads/2026/09/Five-Guys-US-Nutrition-Allergen-Guide-English-September-2026.pdf
+    //   Burgers, lettuce wraps, and hot dogs are summed from official components, without extra toppings.
+    // Chipotle: https://www.chipotle.com/content/dam/chipotle/menu/nutrition/US-Nutrition-Facts-Paper-Menu-3-2025.pdf
+    // Starbucks: https://www.starbucks.com/menu/product/407/hot (and Cold Brew product pages 2121255 and 2121859).
+    // Restaurant nutrition menus published through Nutritionix:
+    //   https://www.nutritionix.com/starbucks/menu/premium
+    //   https://www.nutritionix.com/taco-bell/menu/premium (linked by https://www.tacobell.com/nutrition/info)
+    //   https://www.nutritionix.com/zaxbys/menu/premium
+    //   https://www.nutritionix.com/mcdonalds/menu/premium
+    //   https://www.nutritionix.com/wendys/menu/premium
+    //   https://www.nutritionix.com/dunkin/menu/premium
+    // IHOP: https://www.ihop.com/en/nutrition/calculator
+    // Panda Express: https://www.pandaexpress.com/nutritioninformation
+    // Benihana: https://www.benihana.com/wp-content/uploads/2025/02/c114d5a3-benihana-food-nutritional-info-1.2025_d.pdf
+    // Subway: https://media.subway.com/dam/urn:aaid:aem:f20a4541-8c88-496b-940d-4aa8318cae26/original/as/us-nutrition-en.pdf
+    // Panera: https://www.panerabread.com/content/dam/panerabread/documents/c10-26-nutrition-guide.pdf
+    // Chobani: https://www.chobani.com/products/creamers/dairy/vanilla
+    // Coca-Cola: https://www.coca-cola.com/us/en/brands/coca-cola/products/original/original-taste
+    // Calculated values: calories rounded to whole numbers, grams to 0.1 g. Published values under 1 g are recorded as 0 g.
+    // Breakfast
+    { name: "Egg, hard-boiled", serving: "1 large egg", cal: 78, p: 6.3, c: 0.6, f: 5.3, fiber: 0, cat: "Breakfast" }, // USDA 173424 (50 g)
+    { name: "Eggs, hard-boiled", serving: "2 large eggs", cal: 155, p: 12.6, c: 1.1, f: 10.6, fiber: 0, cat: "Breakfast" }, // USDA 173424 (100 g)
+    { name: "Eggs, whole", serving: "2 large eggs", cal: 143, p: 12.6, c: 0.7, f: 9.5, fiber: 0, cat: "Breakfast" }, // USDA 171287 (100 g)
+    { name: "Eggs, whole", serving: "3 large eggs", cal: 215, p: 18.9, c: 1.1, f: 14.3, fiber: 0, cat: "Breakfast" }, // USDA 171287 (150 g)
+    { name: "Egg whites, 3 large", serving: "3 large egg whites", cal: 51, p: 10.8, c: 0.7, f: 0.2, fiber: 0, cat: "Breakfast" }, // USDA 172183 (99 g)
+    { name: "Scrambled eggs with butter", serving: "2 large eggs", cal: 200, p: 12.8, c: 1, f: 16.1, fiber: 0, cat: "Breakfast" }, // USDA 2707201 (110 g)
+    { name: "Scrambled eggs with oil", serving: "2 large eggs", cal: 211, p: 12.8, c: 1, f: 17.4, fiber: 0, cat: "Breakfast" }, // USDA 2707200 (110 g)
+    { name: "Scrambled eggs, 3 with butter", serving: "3 large eggs", cal: 300, p: 19.1, c: 1.5, f: 24.1, fiber: 0, cat: "Breakfast" }, // USDA 2707201 (165 g)
+    { name: "Buttermilk pancake", serving: "1 medium (4 inch), no syrup", cal: 86, p: 2.6, c: 10.9, f: 3.5, fiber: null, cat: "Breakfast" }, // USDA 175047 (38 g)
+    { name: "Buttermilk pancakes", serving: "3 medium (4 inch), no syrup", cal: 259, p: 7.8, c: 32.7, f: 10.6, fiber: null, cat: "Breakfast" }, // USDA 175047 (114 g)
+    { name: "Kodiak Buttermilk Protein Pancakes", serving: "1/2 cup dry mix (63 g), made with water", cal: 220, p: 15, c: 37, f: 2.5, fiber: 5, cat: "Breakfast" }, // USDA branded 2626753: BUTTERMILK POWER CAKES FLAPJACK & WAFFLE MIX, BUTTERMILK
+    { name: "IHOP Original Buttermilk Pancakes", serving: "3 pancakes (short stack), with butter", cal: 459, p: 12.8, c: 61.1, f: 18.3, fiber: 2.8, cat: "Breakfast" }, // IHOP nutrition calculator: (3) Original Buttermilk Pancakes
+    { name: "Maple syrup", serving: "1 Tbsp", cal: 52, p: 0, c: 13.4, f: 0, fiber: 0, cat: "Breakfast" }, // USDA 169661 (20 g)
+    { name: "Maple syrup", serving: "1/4 cup", cal: 208, p: 0, c: 53.6, f: 0, fiber: 0, cat: "Breakfast" }, // USDA 169661 (80 g)
+    { name: "Pancake syrup", serving: "1 Tbsp", cal: 47, p: 0, c: 12.3, f: 0, fiber: 0, cat: "Breakfast" }, // USDA 169578 (20 g)
+    { name: "Pancake syrup", serving: "1/4 cup", cal: 187, p: 0, c: 49.2, f: 0, fiber: 0, cat: "Breakfast" }, // USDA 169578 (80 g)
+    { name: "Sugar-free syrup", serving: "1 Tbsp", cal: 8, p: 0.1, c: 1.8, f: 0, fiber: 0.1, cat: "Breakfast" }, // USDA 169878 (15 g)
+    { name: "Sugar-free syrup", serving: "1/4 cup", cal: 31, p: 0.5, c: 7.2, f: 0, fiber: 0.4, cat: "Breakfast" }, // USDA 169878 (60 g)
+    { name: "Grits, cooked with water", serving: "1 cup", cal: 182, p: 4.4, c: 38, f: 1.2, fiber: 2.1, cat: "Breakfast" }, // USDA 171655 (257 g)
+    { name: "Biscuit, homemade", serving: "1 medium (45 g)", cal: 158, p: 3.2, c: 20.2, f: 7.2, fiber: 0.6, cat: "Breakfast" }, // USDA 2707804 (45 g)
+    { name: "Honey", serving: "1 Tbsp", cal: 64, p: 0.1, c: 17.3, f: 0, fiber: 0, cat: "Breakfast" }, // USDA 169640 (21 g)
+    { name: "Turkey bacon", serving: "2 slices", cal: 60, p: 4.8, c: 0.7, f: 4.2, fiber: 0, cat: "Breakfast" }, // USDA 171639 (16.2 g)
+    { name: "Bacon, cooked", serving: "2 medium slices", cal: 75, p: 5.4, c: 0.3, f: 5.6, fiber: 0, cat: "Breakfast" }, // USDA 2705889 (16 g)
+    // Proteins
+    { name: "Sirloin steak", serving: "6 oz cooked", cal: 311, p: 52, c: 0, f: 9.8, fiber: 0, cat: "Proteins" }, // USDA 168634 (170.1 g)
+    { name: "Sirloin steak", serving: "8 oz cooked", cal: 415, p: 69.4, c: 0, f: 13.1, fiber: 0, cat: "Proteins" }, // USDA 168634 (226.8 g)
+    { name: "Ribeye steak", serving: "4 oz cooked", cal: 282, p: 31, c: 0, f: 16.7, fiber: 0, cat: "Proteins" }, // USDA 169557 (113.4 g)
+    { name: "Ribeye steak", serving: "6 oz cooked", cal: 424, p: 46.4, c: 0, f: 25, fiber: 0, cat: "Proteins" }, // USDA 169557 (170.1 g)
+    { name: "Ribeye steak", serving: "8 oz cooked", cal: 565, p: 61.9, c: 0, f: 33.3, fiber: 0, cat: "Proteins" }, // USDA 169557 (226.8 g)
+    { name: "Filet mignon", serving: "4 oz cooked", cal: 239, p: 34.6, c: 0, f: 10.1, fiber: 0, cat: "Proteins" }, // USDA 170237 (113.4 g)
+    { name: "Filet mignon", serving: "6 oz cooked", cal: 359, p: 51.9, c: 0, f: 15.2, fiber: 0, cat: "Proteins" }, // USDA 170237 (170.1 g)
+    { name: "Filet mignon", serving: "8 oz cooked", cal: 479, p: 69.2, c: 0, f: 20.2, fiber: 0, cat: "Proteins" }, // USDA 170237 (226.8 g)
+    { name: "Flank steak", serving: "4 oz cooked", cal: 218, p: 31.4, c: 0, f: 9.3, fiber: 0, cat: "Proteins" }, // USDA 168733 (113.4 g)
+    { name: "Flank steak", serving: "6 oz cooked", cal: 327, p: 47.1, c: 0, f: 14, fiber: 0, cat: "Proteins" }, // USDA 168733 (170.1 g)
+    { name: "Flank steak", serving: "8 oz cooked", cal: 435, p: 62.8, c: 0, f: 18.7, fiber: 0, cat: "Proteins" }, // USDA 168733 (226.8 g)
+    { name: "NY strip steak", serving: "4 oz cooked", cal: 253, p: 32.4, c: 0, f: 12.7, fiber: 0, cat: "Proteins" }, // USDA 170239 (113.4 g)
+    { name: "NY strip steak", serving: "6 oz cooked", cal: 379, p: 48.6, c: 0, f: 19.1, fiber: 0, cat: "Proteins" }, // USDA 170239 (170.1 g)
+    { name: "NY strip steak", serving: "8 oz cooked", cal: 506, p: 64.9, c: 0, f: 25.4, fiber: 0, cat: "Proteins" }, // USDA 170239 (226.8 g)
+    { name: "Shrimp, fried and breaded", serving: "4 oz", cal: 274, p: 24.3, c: 13, f: 13.9, fiber: 0.5, cat: "Proteins" }, // USDA 171970 (113.4 g)
+    { name: "Ground beef, 95% lean", serving: "4 oz cooked", cal: 197, p: 29.8, c: 0, f: 7.7, fiber: 0, cat: "Proteins" }, // USDA 171791 (113.4 g)
+    { name: "Scallops, steamed", serving: "4 oz cooked", cal: 126, p: 23.2, c: 6.1, f: 1, fiber: 0, cat: "Proteins" }, // USDA 167742 (113.4 g)
+    { name: "Sardines, canned in oil", serving: "1 can drained (92 g)", cal: 191, p: 22.6, c: 0, f: 10.5, fiber: 0, cat: "Proteins" }, // USDA 175139 (92 g)
+    { name: "Rotisserie chicken breast, skinless", serving: "4 oz", cal: 163, p: 31.8, c: 0, f: 4, fiber: 0, cat: "Proteins" }, // USDA 2705964 (113.4 g)
+    { name: "Catfish, baked", serving: "1 fillet (90 g)", cal: 170, p: 17, c: 0, f: 10.7, fiber: 0, cat: "Proteins" }, // USDA 2706235 (90 g)
+    { name: "Deli ham, lean", serving: "2 oz", cal: 61, p: 9.5, c: 0.4, f: 2.3, fiber: 0, cat: "Proteins" }, // USDA 173863 (56.7 g)
+    // Dairy & Eggs
+    { name: "Mozzarella, shredded part-skim", serving: "1/4 cup", cal: 65, p: 5.1, c: 1.7, f: 4.2, fiber: 0, cat: "Dairy & Eggs" }, // USDA 170900 (21.5 g)
+    { name: "Fresh mozzarella", serving: "1 oz (28 g)", cal: 70, p: 5, c: 0, f: 5, fiber: 0, cat: "Dairy & Eggs" }, // USDA branded 2616770: FRESH MOZZARELLA CHEESE
+    { name: "Mozzarella, fat-free", serving: "1 oz", cal: 40, p: 9, c: 1, f: 0, fiber: 0.5, cat: "Dairy & Eggs" }, // USDA 169051 (28.35 g)
+    { name: "Cheddar, shredded", serving: "1/4 cup", cal: 114, p: 6.5, c: 1, f: 9.4, fiber: 0, cat: "Dairy & Eggs" }, // USDA 173414 (28.25 g)
+    { name: "Cheddar slice", serving: "1 slice (3/4 oz)", cal: 86, p: 5.1, c: 0.4, f: 7.1, fiber: 0, cat: "Dairy & Eggs" }, // USDA 170899 (21 g)
+    { name: "Cheddar, reduced-fat", serving: "1 oz", cal: 90, p: 7.8, c: 0.8, f: 5.8, fiber: 0, cat: "Dairy & Eggs" }, // USDA 171292 (28.35 g)
+    { name: "Cheddar, fat-free", serving: "1 oz", cal: 45, p: 9.1, c: 2, f: 0, fiber: 0, cat: "Dairy & Eggs" }, // USDA 171295 (28.35 g)
+    { name: "Milk, skim", serving: "1 cup", cal: 83, p: 8.3, c: 12.2, f: 0.2, fiber: 0, cat: "Dairy & Eggs" }, // USDA 171269 (245 g)
+    { name: "Sour cream", serving: "2 Tbsp", cal: 48, p: 0.6, c: 1.1, f: 4.7, fiber: 0, cat: "Dairy & Eggs" }, // USDA 171257 (24 g)
+    // Carbs & Grains
+    { name: "Baked potato with butter", serving: "1 medium, 1 tsp butter", cal: 195, p: 4.4, c: 36.7, f: 4, fiber: 3.8, cat: "Carbs & Grains" }, // USDA 170093 (173 g) + USDA 173410 (4.7 g)
+    { name: "Baked potato with sour cream", serving: "1 medium, 2 Tbsp sour cream", cal: 208, p: 4.9, c: 37.8, f: 4.9, fiber: 3.8, cat: "Carbs & Grains" }, // USDA 170093 (173 g) + USDA 171257 (24 g)
+    { name: "Baked potato, loaded", serving: "1 medium, 1 tsp butter, 2 Tbsp sour cream, 1/4 cup cheddar, 2 slices bacon", cal: 431, p: 16.8, c: 39, f: 23.7, fiber: 3.8, cat: "Carbs & Grains" }, // USDA 170093 (173 g) + USDA 173410 (4.7 g) + USDA 171257 (24 g) + USDA 173414 (28.25 g) + USDA 2705889 (16 g)
+    { name: "Cornbread", serving: "1 piece (60 g)", cal: 198, p: 4, c: 32.7, f: 5.7, fiber: 1.4, cat: "Carbs & Grains" }, // USDA 2707810 (60 g)
+    { name: "Corn on the cob", serving: "1 medium ear", cal: 99, p: 3.5, c: 21.6, f: 1.5, fiber: 2.5, cat: "Carbs & Grains" }, // USDA 169999 (103 g)
+    { name: "English muffin", serving: "1 whole", cal: 134, p: 4.4, c: 26.2, f: 1, fiber: 1.5, cat: "Carbs & Grains" }, // USDA 172828 (57 g)
+    { name: "Bagel, plain", serving: "1/2 medium bagel", cal: 139, p: 5.6, c: 27.5, f: 0.7, fiber: 0.8, cat: "Carbs & Grains" }, // USDA 174899 (52.5 g)
+    { name: "Tortilla chips, plain", serving: "1 oz", cal: 141, p: 1.9, c: 19.1, f: 6.3, fiber: 1.3, cat: "Carbs & Grains" }, // USDA 173143 (28.35 g)
+    // Fruits
+    { name: "Peach", serving: "1 medium", cal: 59, p: 1.4, c: 14.3, f: 0.4, fiber: 2.3, cat: "Fruits" }, // USDA 169928 (150 g)
+    { name: "Watermelon", serving: "1 cup diced", cal: 46, p: 0.9, c: 11.5, f: 0.2, fiber: 0.6, cat: "Fruits" }, // USDA 167765 (152 g)
+    { name: "Kiwi", serving: "1 fruit", cal: 42, p: 0.8, c: 10.1, f: 0.4, fiber: 2.1, cat: "Fruits" }, // USDA 168153 (69 g)
+    // Restaurants / Chick-fil-A
+    { name: "Chick-fil-A: Fruit cup", serving: "1 medium", cal: 70, p: 1, c: 16, f: 0, fiber: 2, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 10210: Medium Fruit Cup
+    // Veggies & Salad
+    { name: "Lettuce, romaine", serving: "2 cups shredded", cal: 16, p: 1.2, c: 3.1, f: 0.3, fiber: 2, cat: "Veggies & Salad" }, // USDA 169247 (94 g)
+    { name: "Lettuce, iceberg", serving: "2 cups chopped", cal: 16, p: 1, c: 3.4, f: 0.2, fiber: 1.4, cat: "Veggies & Salad" }, // USDA 169248 (114 g)
+    { name: "Kale, cooked, no added oil", serving: "1 cup", cal: 42, p: 3.5, c: 6.3, f: 1.4, fiber: 4.7, cat: "Veggies & Salad" }, // USDA 169238 (118 g)
+    { name: "Collard greens, cooked", serving: "1 cup", cal: 63, p: 5.1, c: 10.7, f: 1.4, fiber: 7.6, cat: "Veggies & Salad" }, // USDA 170407 (190 g)
+    { name: "Cabbage, raw", serving: "1 cup shredded", cal: 18, p: 0.9, c: 4.1, f: 0.1, fiber: 1.8, cat: "Veggies & Salad" }, // USDA 169975 (70 g)
+    { name: "Mushrooms, raw", serving: "1 cup sliced", cal: 15, p: 2.2, c: 2.3, f: 0.2, fiber: 0.7, cat: "Veggies & Salad" }, // USDA 169251 (70 g)
+    { name: "Onions, raw", serving: "1/2 cup chopped", cal: 32, p: 0.9, c: 7.5, f: 0.1, fiber: 1.4, cat: "Veggies & Salad" }, // USDA 170000 (80 g)
+    { name: "Celery", serving: "2 medium stalks", cal: 11, p: 0.6, c: 2.4, f: 0.1, fiber: 1.3, cat: "Veggies & Salad" }, // USDA 169988 (80 g)
+    { name: "Salsa", serving: "1/4 cup", cal: 22, p: 0.9, c: 4.3, f: 0.1, fiber: 1.2, cat: "Veggies & Salad" }, // USDA 2709738 (64 g)
+    // Fats, Oils & Dressings
+    { name: "Olive oil", serving: "1 tsp", cal: 40, p: 0, c: 0, f: 4.5, fiber: 0, cat: "Fats/Oils/Dressings" }, // USDA 171413 (4.5 g)
+    { name: "Balsamic vinaigrette (Newman's Own)", serving: "2 Tbsp", cal: 90, p: 0, c: 3, f: 9, fiber: 0, cat: "Fats/Oils/Dressings" }, // USDA branded 2631945: BALSAMIC VINAIGRETTE
+    { name: "Italian dressing", serving: "2 Tbsp", cal: 71, p: 0.1, c: 3.6, f: 6.2, fiber: 0, cat: "Fats/Oils/Dressings" }, // USDA 171019 (29.4 g)
+    { name: "Light vinaigrette (Chick-fil-A)", serving: "1 packet (57 g)", cal: 80, p: 0, c: 10, f: 4, fiber: 0, cat: "Fats/Oils/Dressings" }, // CFA 10582: Light Balsamic Vinaigrette Dressing
+    { name: "Ranch dressing", serving: "2 Tbsp", cal: 129, p: 0.4, c: 1.8, f: 13.4, fiber: 0, cat: "Fats/Oils/Dressings" }, // USDA 173592 (30 g)
+    { name: "Ranch dressing, light", serving: "2 Tbsp", cal: 59, p: 0.4, c: 6.4, f: 3.7, fiber: 0.3, cat: "Fats/Oils/Dressings" }, // USDA 173593 (30 g)
+    { name: "Red wine vinegar", serving: "1 Tbsp", cal: 3, p: 0, c: 0, f: 0, fiber: 0, cat: "Fats/Oils/Dressings" }, // USDA 172240 (14.9 g)
+    { name: "Balsamic vinegar", serving: "1 Tbsp", cal: 14, p: 0.1, c: 2.7, f: 0, fiber: null, cat: "Fats/Oils/Dressings" }, // USDA 172241 (16 g)
+    { name: "Oil and vinegar dressing", serving: "1 Tbsp", cal: 72, p: 0, c: 0.4, f: 8, fiber: 0, cat: "Fats/Oils/Dressings" }, // USDA 171417 (16 g)
+    { name: "Avocado oil", serving: "1 tsp", cal: 40, p: 0, c: 0, f: 4.5, fiber: 0, cat: "Fats/Oils/Dressings" }, // USDA 173573 (4.5 g)
+    // Snacks
+    { name: "Popcorn, air-popped", serving: "3 cups", cal: 93, p: 3.1, c: 18.7, f: 1.1, fiber: 3.5, cat: "Snacks" }, // USDA 167959 (24 g)
+    { name: "Cashews", serving: "1 oz", cal: 163, p: 4.3, c: 9.3, f: 13.2, fiber: 0.9, cat: "Snacks" }, // USDA 2707493 (28.35 g)
+    { name: "Pecans", serving: "1 oz", cal: 213, p: 2.8, c: 3.6, f: 20.8, fiber: 1.6, cat: "Snacks" }, // USDA 2707521 (28.35 g)
+    { name: "Pecans, small portion", serving: "1/2 oz", cal: 106, p: 1.4, c: 1.8, f: 10.4, fiber: 0.8, cat: "Snacks" }, // USDA 2707521 (14.17 g)
+    { name: "Dark chocolate, 70-85%", serving: "1 oz", cal: 170, p: 2.2, c: 13, f: 12.1, fiber: 3.1, cat: "Snacks" }, // USDA 170273 (28.35 g)
+    { name: "Pretzels", serving: "1 oz", cal: 109, p: 2.8, c: 22.8, f: 0.8, fiber: 1, cat: "Snacks" }, // USDA 2708249 (28.35 g)
+    { name: "Beef jerky", serving: "1 oz", cal: 116, p: 9.4, c: 3.1, f: 7.3, fiber: 0.5, cat: "Snacks" }, // USDA 2705860 (28.35 g)
+    // Drinks
+    { name: "Coffee, black", serving: "8 fl oz", cal: 2, p: 0.3, c: 0, f: 0, fiber: 0, cat: "Drinks" }, // USDA 171890 (237 g)
+    { name: "Coffee with regular creamer", serving: "8 fl oz coffee, 2 Tbsp creamer", cal: 43, p: 0.6, c: 3.4, f: 3, fiber: 0, cat: "Drinks" }, // USDA 171890 (237 g) + USDA 2705600 (30 g)
+    { name: "Coffee with Chobani vanilla creamer", serving: "8 fl oz coffee, 1 Tbsp creamer", cal: 37, p: 0.3, c: 5, f: 1.5, fiber: 0, cat: "Drinks" }, // USDA 171890 (237 g) + Chobani official Vanilla Dairy Coffee Creamer, 1 Tbsp
+    { name: "Coffee with 2% milk", serving: "8 fl oz coffee, 2 fl oz milk", cal: 33, p: 2.3, c: 2.9, f: 1.3, fiber: 0, cat: "Drinks" }, // USDA 171890 (237 g) + USDA 171267 (61 g)
+    { name: "Dunkin: Iced coffee with cream and sugar", serving: "1 medium", cal: 190, p: 2, c: 27, f: 9, fiber: 0, cat: "Drinks" }, // dunkinnix: Iced Coffee with Cream and Sugar, Medium
+    { name: "Sweet tea", serving: "16 fl oz, no ice", cal: 159, p: 0, c: 39.4, f: 0.1, fiber: 0, cat: "Drinks" }, // USDA 2710515 (496 g)
+    { name: "Sweet tea", serving: "32 fl oz, no ice", cal: 317, p: 0, c: 78.8, f: 0.2, fiber: 0, cat: "Drinks" }, // USDA 2710515 (992 g)
+    { name: "Unsweet tea", serving: "16 fl oz", cal: 5, p: 0, c: 1.4, f: 0, fiber: 0, cat: "Drinks" }, // USDA 173227 (473.6 g)
+    { name: "Coke", serving: "12 fl oz can", cal: 144, p: 0, c: 39, f: 0, fiber: 0, cat: "Drinks" }, // Coca-Cola official: 20 fl oz = 240 cal, 65 g carbs; scaled to 12 fl oz (39 g sugar listed for a 12 oz can)
+    { name: "Diet Coke", serving: "12 fl oz", cal: 0, p: 0, c: 0, f: 0, fiber: 0, cat: "Drinks" }, // Chipotle: Diet Coke
+    { name: "Coke Zero", serving: "12 fl oz", cal: 0, p: 0, c: 0, f: 0, fiber: 0, cat: "Drinks" }, // Chipotle: Coca-Cola Zero
+    { name: "Water", serving: "8 fl oz", cal: 0, p: 0, c: 0, f: 0, fiber: 0, cat: "Drinks" }, // USDA 2710708 (240 g)
+    { name: "Orange juice", serving: "8 fl oz", cal: 117, p: 1.9, c: 25.3, f: 0.8, fiber: 0.7, cat: "Drinks" }, // USDA 2709186 (248 g)
+    // Restaurants / Chick-fil-A
+    { name: "Chick-fil-A: Grilled nuggets", serving: "8 ct", cal: 130, p: 25, c: 1, f: 3, fiber: 0, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 10324: 8 ct Grilled Nuggets
+    { name: "Chick-fil-A: Grilled nuggets", serving: "12 ct", cal: 200, p: 38, c: 2, f: 4.5, fiber: 0, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 10325: 12 ct Grilled Nuggets
+    { name: "Chick-fil-A: Nuggets", serving: "8 ct", cal: 250, p: 27, c: 11, f: 11, fiber: 0, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 10318: 8 ct Chick-fil-A® Nuggets
+    { name: "Chick-fil-A: Nuggets", serving: "12 ct", cal: 380, p: 40, c: 16, f: 17, fiber: 0, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 10320: 12 ct Chick-fil-A® Nuggets
+    { name: "Chick-fil-A: Chicken sandwich", serving: "1 item", cal: 420, p: 29, c: 41, f: 16, fiber: 1, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 39841: Chick-fil-A® Chicken Sandwich
+    { name: "Chick-fil-A: Grilled chicken sandwich", serving: "1 item", cal: 390, p: 28, c: 45, f: 11, fiber: 3, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 10305: Grilled Chicken Sandwich
+    { name: "Chick-fil-A: Spicy chicken sandwich", serving: "1 item", cal: 450, p: 28, c: 44, f: 18, fiber: 1, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 10296: Spicy Chicken Sandwich
+    { name: "Chick-fil-A: Cool Wrap", serving: "1 item", cal: 660, p: 43, c: 32, f: 45, fiber: 14, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 10335: Chick-fil-A Cool Wrap®
+    { name: "Chick-fil-A: Market salad with grilled filet", serving: "1 salad, dressing not included", cal: 550, p: 28, c: 42, f: 31, fiber: 5, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 10509: Market Salad w/ Grilled Filet
+    { name: "Chick-fil-A: Cobb salad with grilled filet", serving: "1 salad, dressing not included", cal: 600, p: 35, c: 16, f: 44, fiber: 5, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 10473: Cobb Salad w/ Grilled Filet
+    { name: "Chick-fil-A: Waffle fries", serving: "small", cal: 320, p: 4, c: 35, f: 19, fiber: 4, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 10338: Small Chick-fil-A Waffle Potato Fries®
+    { name: "Chick-fil-A: Waffle fries", serving: "medium", cal: 420, p: 5, c: 45, f: 24, fiber: 5, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 10223: Medium Chick-fil-A Waffle Potato Fries®
+    { name: "Chick-fil-A: Sauce", serving: "1 packet (28 g)", cal: 140, p: 0, c: 6, f: 13, fiber: 0, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 10571: Chick-fil-A® Sauce
+    { name: "Chick-fil-A: Polynesian sauce", serving: "1 packet (28 g)", cal: 110, p: 0, c: 14, f: 6, fiber: 0, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 10574: Polynesian Sauce
+    { name: "Chick-fil-A: Honey mustard sauce", serving: "1 packet (28 g)", cal: 50, p: 0, c: 11, f: 0, fiber: 0, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 10573: Honey Mustard Sauce
+    { name: "Chick-fil-A: BBQ sauce", serving: "1 packet (28 g)", cal: 45, p: 0, c: 11, f: 0, fiber: 0, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 10570: Barbeque Sauce
+    { name: "Chick-fil-A: Egg White Grill", serving: "1 item", cal: 300, p: 27, c: 29, f: 8, fiber: 1, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 10150: Egg White Grill
+    { name: "Chick-fil-A: Hash browns", serving: "1 small", cal: 270, p: 3, c: 23, f: 18, fiber: 3, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 10198: Small Hash Browns
+    { name: "Chick-fil-A: Chicken biscuit", serving: "1 item", cal: 460, p: 19, c: 45, f: 23, fiber: 2, cat: "Restaurants", sub: "Chick-fil-A" }, // CFA 39847: Chick-fil-A® Chicken Biscuit
+    // Restaurants / Five Guys
+    { name: "Five Guys: Hamburger", serving: "1 burger, no toppings", cal: 844, p: 39, c: 35, f: 42, fiber: 1, cat: "Restaurants", sub: "Five Guys" }, // Five Guys Hamburger Patty x2 + Five Guys Hamburger Bun x1
+    { name: "Five Guys: Little hamburger", serving: "1 burger, no toppings", cal: 542, p: 23, c: 35, f: 25, fiber: 1, cat: "Restaurants", sub: "Five Guys" }, // Five Guys Hamburger Patty x1 + Five Guys Hamburger Bun x1
+    { name: "Five Guys: Cheeseburger", serving: "1 burger with 2 slices cheese", cal: 984, p: 45, c: 37, f: 54, fiber: 1, cat: "Restaurants", sub: "Five Guys" }, // Five Guys Hamburger Patty x2 + Five Guys Hamburger Bun x1 + Five Guys Cheese (1 slice) (Supplier S) x2
+    { name: "Five Guys: Little cheeseburger", serving: "1 burger with 1 slice cheese", cal: 612, p: 26, c: 36, f: 31, fiber: 1, cat: "Restaurants", sub: "Five Guys" }, // Five Guys Hamburger Patty x1 + Five Guys Hamburger Bun x1 + Five Guys Cheese (1 slice) (Supplier S) x1
+    { name: "Five Guys: Bacon cheeseburger", serving: "1 burger with 2 slices cheese and 2 pieces bacon", cal: 1054, p: 50, c: 37, f: 60, fiber: 1, cat: "Restaurants", sub: "Five Guys" }, // Five Guys Hamburger Patty x2 + Five Guys Hamburger Bun x1 + Five Guys Cheese (1 slice) (Supplier S) x2 + Five Guys Bacon (2 pieces) (Supplier S) x1
+    { name: "Five Guys: Hamburger, lettuce wrap", serving: "1 burger, no bun", cal: 607, p: 32, c: 1, f: 34, fiber: 0, cat: "Restaurants", sub: "Five Guys" }, // Five Guys Hamburger Patty x2 + Five Guys Lettuce x1
+    { name: "Five Guys: Cheeseburger, lettuce wrap", serving: "1 burger, no bun", cal: 747, p: 38, c: 3, f: 46, fiber: 0, cat: "Restaurants", sub: "Five Guys" }, // Five Guys Hamburger Patty x2 + Five Guys Cheese (1 slice) (Supplier S) x2 + Five Guys Lettuce x1
+    { name: "Five Guys: Little hamburger, lettuce wrap", serving: "1 burger, no bun", cal: 305, p: 16, c: 1, f: 17, fiber: 0, cat: "Restaurants", sub: "Five Guys" }, // Five Guys Hamburger Patty x1 + Five Guys Lettuce x1
+    { name: "Five Guys: Fries", serving: "little", cal: 526, p: 8, c: 72, f: 23, fiber: 8, cat: "Restaurants", sub: "Five Guys" }, // Five Guys Little Five Guys Style x1
+    { name: "Five Guys: Fries", serving: "regular", cal: 953, p: 15, c: 131, f: 41, fiber: 15, cat: "Restaurants", sub: "Five Guys" }, // Five Guys Regular Five Guys Style x1
+    { name: "Five Guys: Cajun fries", serving: "little", cal: 540, p: 8, c: 75, f: 28, fiber: 8, cat: "Restaurants", sub: "Five Guys" }, // Five Guys Little Cajun Style x1
+    { name: "Five Guys: Cajun fries", serving: "regular", cal: 967, p: 15, c: 134, f: 41, fiber: 15, cat: "Restaurants", sub: "Five Guys" }, // Five Guys Regular Cajun Style x1
+    { name: "Five Guys: Hot dog", serving: "1 hot dog on bun, no toppings", cal: 500, p: 17, c: 34, f: 33, fiber: 1, cat: "Restaurants", sub: "Five Guys" }, // Five Guys Hot Dog (Supplier H) x1 + Five Guys Hot Dog Buns x1
+    // Restaurants / Mexican
+    { name: "Mexican: Guacamole (estimate)", serving: "1/4 cup (65 g)", cal: 101, p: 1.3, c: 5.5, f: 9.2, fiber: 4.2, cat: "Restaurants", sub: "Mexican" }, // USDA 2709307 (65 g)
+    { name: "Mexican: Queso (estimate)", serving: "2 Tbsp", cal: 43, p: 0.9, c: 3.3, f: 2.9, fiber: 0.2, cat: "Restaurants", sub: "Mexican" }, // USDA 174068 (30 g)
+    { name: "Mexican: Chips and salsa (estimate)", serving: "1 oz chips, 1/4 cup salsa", cal: 163, p: 2.8, c: 23.4, f: 6.4, fiber: 2.5, cat: "Restaurants", sub: "Mexican" }, // USDA 173143 (28.35 g) + USDA 2709738 (64 g)
+    { name: "Mexican: Chips and salsa, basket (estimate)", serving: "3 oz chips, 1/2 cup salsa", cal: 466, p: 7.5, c: 65.9, f: 19.2, fiber: 6.3, cat: "Restaurants", sub: "Mexican" }, // USDA 173143 (85.05 g) + USDA 2709738 (128 g)
+    { name: "Mexican: Chicken fajitas (estimate)", serving: "2 fajitas with tortillas", cal: 391, p: 21.5, c: 34.2, f: 18.6, fiber: 2.9, cat: "Restaurants", sub: "Mexican" }, // USDA 2708604 (190 g)
+    { name: "Mexican: Steak fajitas (estimate)", serving: "2 beef fajitas with tortillas", cal: 439, p: 23, c: 34.2, f: 23.2, fiber: 2.9, cat: "Restaurants", sub: "Mexican" }, // USDA 2708605 (190 g)
+    { name: "Mexican: Chicken burrito bowl (estimate)", serving: "4 oz chicken, 1/2 cup rice, 1/2 cup black beans, peppers, salsa, lettuce; no cheese", cal: 447, p: 46.9, c: 51.9, f: 5.1, fiber: 10.5, cat: "Restaurants", sub: "Mexican" }, // USDA 171477 (113.4 g) + USDA 168878 (79 g) + USDA 173735 (86 g) + USDA 170428 (50 g) + USDA 2709738 (64 g) + USDA 169247 (47 g)
+    { name: "Mexican: Chicken burrito (estimate)", serving: "1 large, with rice, beans, and cheese", cal: 690, p: 36.6, c: 85.8, f: 21.3, fiber: 6.6, cat: "Restaurants", sub: "Mexican" }, // USDA 2708546 (330 g)
+    { name: "Mexican: Beef taco with cheese (estimate)", serving: "1 regular taco", cal: 261, p: 16.3, c: 16.1, f: 14.6, fiber: 2.2, cat: "Restaurants", sub: "Mexican" }, // USDA 2708515 (105 g)
+    { name: "Mexican: Chicken taco with cheese (estimate)", serving: "1 regular taco", cal: 222, p: 17, c: 16.1, f: 10.1, fiber: 2.2, cat: "Restaurants", sub: "Mexican" }, // USDA 2708519 (105 g)
+    { name: "Mexican: Cheese quesadilla (estimate)", serving: "1 quesadilla (8-10 inch)", cal: 714, p: 30.8, c: 46.8, f: 44.8, fiber: 3.3, cat: "Restaurants", sub: "Mexican" }, // USDA 169035 (194 g)
+    { name: "Mexican: Spanish rice (estimate)", serving: "1/2 cup", cal: 107, p: 1.9, c: 18.1, f: 3.1, fiber: 0.7, cat: "Restaurants", sub: "Mexican" }, // USDA 167665 (58 g)
+    { name: "Mexican: Refried beans (estimate)", serving: "1/2 cup", cal: 115, p: 5.1, c: 12.4, f: 5, fiber: 5.9, cat: "Restaurants", sub: "Mexican" }, // USDA 167666 (74 g)
+    { name: "Mexican: Black beans, restaurant (estimate)", serving: "1/2 cup", cal: 260, p: 10.4, c: 27.8, f: 12.3, fiber: 10.1, cat: "Restaurants", sub: "Mexican" }, // USDA 2707365 (130 g)
+    { name: "Mexican: Chicken enchiladas (estimate)", serving: "2 enchiladas", cal: 534, p: 30, c: 43.8, f: 27.1, fiber: 6.9, cat: "Restaurants", sub: "Mexican" }, // USDA 2708568 (300 g)
+    { name: "Mexican: Cheese enchiladas (estimate)", serving: "2 enchiladas", cal: 748, p: 30.7, c: 42.2, f: 50.7, fiber: 5.2, cat: "Restaurants", sub: "Mexican" }, // USDA 169855 (274 g)
+    { name: "Mexican: Chicken taco salad, no shell (estimate)", serving: "1 medium salad", cal: 534, p: 25.1, c: 52.2, f: 25.7, fiber: 9, cat: "Restaurants", sub: "Mexican" }, // USDA 2708509 (320 g)
+    { name: "Mexican: Chicken taco salad, with shell (estimate)", serving: "1 medium salad plus 1 large flour tortilla shell (71 g)", cal: 897, p: 31.3, c: 89.9, f: 46.3, fiber: 11.7, cat: "Restaurants", sub: "Mexican" }, // USDA 2708509 (320 g) + USDA 2707827 (71 g)
+    // Restaurants / Chipotle
+    { name: "Chipotle: Chicken", serving: "4 oz", cal: 90, p: 15, c: 0, f: 3, fiber: 0, cat: "Restaurants", sub: "Chipotle" }, // Chipotle: Chicken
+    { name: "Chipotle: Steak", serving: "4 oz", cal: 70, p: 10, c: 0, f: 3, fiber: 0, cat: "Restaurants", sub: "Chipotle" }, // Chipotle: Steak
+    { name: "Chipotle: White rice", serving: "4 oz", cal: 100, p: 2, c: 20, f: 2, fiber: 0, cat: "Restaurants", sub: "Chipotle" }, // Chipotle: Cilantro-Lime White Rice
+    { name: "Chipotle: Brown rice", serving: "4 oz", cal: 110, p: 2, c: 18, f: 3, fiber: 1, cat: "Restaurants", sub: "Chipotle" }, // Chipotle: Cilantro-Lime Brown Rice
+    { name: "Chipotle: Black beans", serving: "4 oz", cal: 100, p: 6, c: 16, f: 1, fiber: 5, cat: "Restaurants", sub: "Chipotle" }, // Chipotle: Black Beans
+    { name: "Chipotle: Fajita veggies", serving: "2 oz", cal: 20, p: 1, c: 5, f: 0, fiber: 1, cat: "Restaurants", sub: "Chipotle" }, // Chipotle: Fajita Vegetables
+    { name: "Chipotle: Fresh tomato salsa", serving: "4 oz", cal: 15, p: 0, c: 1, f: 0, fiber: 0, cat: "Restaurants", sub: "Chipotle" }, // Chipotle: Fresh Tomato Salsa
+    { name: "Chipotle: Cheese", serving: "1 oz", cal: 110, p: 6, c: 1, f: 8, fiber: 0, cat: "Restaurants", sub: "Chipotle" }, // Chipotle: Cheese
+    { name: "Chipotle: Sour cream", serving: "2 oz", cal: 60, p: 1, c: 1, f: 5, fiber: 0, cat: "Restaurants", sub: "Chipotle" }, // Chipotle: Sour Cream
+    { name: "Chipotle: Guacamole", serving: "4 oz", cal: 230, p: 2, c: 8, f: 22, fiber: 6, cat: "Restaurants", sub: "Chipotle" }, // Chipotle: Guacamole (topping/side)
+    { name: "Chipotle: Flour tortilla", serving: "1 burrito tortilla", cal: 320, p: 8, c: 50, f: 9, fiber: 3, cat: "Restaurants", sub: "Chipotle" }, // Chipotle: Flour Tortilla (burrito)
+    // Restaurants / Starbucks
+    { name: "Starbucks: Caffè Latte with 2% milk", serving: "Grande (16 fl oz)", cal: 190, p: 13, c: 19, f: 7, fiber: 0, cat: "Restaurants", sub: "Starbucks" }, // Starbucks: Caffè Latte, Grande
+    { name: "Starbucks: Caffè Latte with nonfat milk", serving: "Grande (16 fl oz)", cal: 130, p: 13, c: 20, f: 0, fiber: 0, cat: "Restaurants", sub: "Starbucks" }, // sbuxnix: Caffe Latte with Nonfat Milk, Grande
+    { name: "Starbucks: Caffè Latte with almond milk", serving: "Grande (16 fl oz)", cal: 100, p: 3, c: 9, f: 6, fiber: 2, cat: "Restaurants", sub: "Starbucks" }, // sbuxnix: Caffe Latte with Almond Milk, Grande
+    { name: "Starbucks: Cold brew", serving: "Grande (16 fl oz)", cal: 5, p: 0, c: 0, f: 0, fiber: 0, cat: "Restaurants", sub: "Starbucks" }, // Starbucks: Cold Brew, Grande
+    { name: "Starbucks: Vanilla Sweet Cream Cold Brew", serving: "Grande (16 fl oz)", cal: 110, p: 1, c: 14, f: 5, fiber: 0, cat: "Restaurants", sub: "Starbucks" }, // Starbucks: Vanilla Sweet Cream Cold Brew, Grande
+    // Restaurants / Taco Bell
+    { name: "Taco Bell: Crunchy Taco", serving: "1 item", cal: 170, p: 7, c: 13, f: 9, fiber: 3, cat: "Restaurants", sub: "Taco Bell" }, // taconix: Crunchy Taco
+    { name: "Taco Bell: Soft Taco, beef", serving: "1 item", cal: 180, p: 9, c: 18, f: 8, fiber: 3, cat: "Restaurants", sub: "Taco Bell" }, // taconix: Soft Taco - Beef
+    { name: "Taco Bell: Soft Taco, chicken", serving: "1 item", cal: 160, p: 12, c: 16, f: 5, fiber: 1, cat: "Restaurants", sub: "Taco Bell" }, // taconix: Soft Taco - Chicken
+    { name: "Taco Bell: Burrito Supreme, beef", serving: "1 item", cal: 390, p: 16, c: 52, f: 14, fiber: 8, cat: "Restaurants", sub: "Taco Bell" }, // taconix: Burrito Supreme® - Beef
+    { name: "Taco Bell: Crunchwrap Supreme", serving: "1 item", cal: 530, p: 15, c: 74, f: 20, fiber: 6, cat: "Restaurants", sub: "Taco Bell" }, // taconix: Crunchwrap Supreme®
+    { name: "Taco Bell: Chalupa Supreme, beef", serving: "1 item", cal: 350, p: 12, c: 32, f: 20, fiber: 4, cat: "Restaurants", sub: "Taco Bell" }, // taconix: Chalupa Supreme® - Beef
+    { name: "Taco Bell: Cheesy Gordita Crunch", serving: "1 item", cal: 480, p: 20, c: 44, f: 26, fiber: 6, cat: "Restaurants", sub: "Taco Bell" }, // taconix: Cheesy Gordita Crunch
+    { name: "Taco Bell: Mexican Pizza", serving: "1 item", cal: 530, p: 19, c: 51, f: 27, fiber: 8, cat: "Restaurants", sub: "Taco Bell" }, // taconix: Mexican Pizza
+    { name: "Taco Bell: Chicken Quesadilla", serving: "1 item", cal: 490, p: 26, c: 44, f: 23, fiber: 4, cat: "Restaurants", sub: "Taco Bell" }, // taconix: Quesadilla - Chicken
+    { name: "Taco Bell: Nachos BellGrande, beef", serving: "1 item", cal: 730, p: 17, c: 81, f: 38, fiber: 13, cat: "Restaurants", sub: "Taco Bell" }, // taconix: Nachos BellGrande® - Beef
+    { name: "Taco Bell: Cantina Chicken Bowl", serving: "1 item", cal: 580, p: 26, c: 55, f: 29, fiber: 11, cat: "Restaurants", sub: "Taco Bell" }, // taconix: Cantina Chicken Bowl
+    { name: "Taco Bell: Cantina Chicken Burrito", serving: "1 item", cal: 530, p: 24, c: 44, f: 28, fiber: 5, cat: "Restaurants", sub: "Taco Bell" }, // taconix: Cantina Chicken Burrito
+    { name: "Taco Bell: Cantina Chicken Crispy Taco", serving: "1 item", cal: 270, p: 15, c: 19, f: 15, fiber: 4, cat: "Restaurants", sub: "Taco Bell" }, // taconix: Cantina Chicken Crispy Taco
+    { name: "Taco Bell: Cantina Chicken Soft Taco", serving: "1 item", cal: 210, p: 12, c: 19, f: 10, fiber: 3, cat: "Restaurants", sub: "Taco Bell" }, // taconix: Cantina Chicken Soft Taco
+    // Restaurants / Zaxby's
+    { name: "Zaxby's: Chicken Fingerz", serving: "4 fingers, no sauce", cal: 320, p: 36, c: 12, f: 16, fiber: 0, cat: "Restaurants", sub: "Zaxby's" }, // zaxmenu: Chicken Finger (No Sauce), 1 Each
+    { name: "Zaxby's: Chicken Fingerz", serving: "5 fingers, no sauce", cal: 420, p: 45, c: 16, f: 20, fiber: 0, cat: "Restaurants", sub: "Zaxby's" }, // zaxmenu: Chicken Finger (No Sauce), 5 Each
+    { name: "Zaxby's: Grilled House Zalad", serving: "1 salad", cal: 560, p: 48, c: 34, f: 27, fiber: 5, cat: "Restaurants", sub: "Zaxby's" }, // zaxmenu: The Grilled House Zalad
+    { name: "Zaxby's: Grilled Cobb Zalad", serving: "1 salad", cal: 680, p: 58, c: 35, f: 35, fiber: 5, cat: "Restaurants", sub: "Zaxby's" }, // zaxmenu: The Grilled Cobb Zalad
+    { name: "Zaxby's: Grilled Asian Zensation Zalad", serving: "1 salad", cal: 530, p: 39, c: 54, f: 19, fiber: 7, cat: "Restaurants", sub: "Zaxby's" }, // zaxmenu: The Grilled Asian Zensation Zalad
+    { name: "Zaxby's: Zax Sauce", serving: "1 dip cup", cal: 150, p: 0, c: 4, f: 15, fiber: 0, cat: "Restaurants", sub: "Zaxby's" }, // zaxmenu: Zax Sauce Dip Cup
+    { name: "Zaxby's: Crinkle fries", serving: "regular", cal: 330, p: 5, c: 47, f: 14, fiber: 5, cat: "Restaurants", sub: "Zaxby's" }, // zaxmenu: Crinkle Fries, Regular
+    { name: "Zaxby's: Texas toast", serving: "1 slice", cal: 150, p: 3, c: 19, f: 7, fiber: 1, cat: "Restaurants", sub: "Zaxby's" }, // zaxmenu: Texas Toast, 1 slice
+    { name: "Zaxby's: Grilled chicken sandwich", serving: "1 sandwich", cal: 470, p: 38, c: 35, f: 20, fiber: 3, cat: "Restaurants", sub: "Zaxby's" }, // zaxmenu: Grilled Chicken Sandwich Only
+    { name: "Zaxby's: Signature sandwich with Zax Sauce", serving: "1 sandwich", cal: 600, p: 31, c: 45, f: 32, fiber: 2, cat: "Restaurants", sub: "Zaxby's" }, // zaxmenu: Signature Sandwich Only with Zax Sauce
+    // Restaurants / Chinese
+    { name: "Chinese: Panda Express Orange Chicken", serving: "1 entrée (6.2 oz)", cal: 560, p: 19, c: 63, f: 25, fiber: 1, cat: "Restaurants", sub: "Chinese" }, // Panda Express: The Original Orange Chicken®
+    { name: "Chinese: Panda Express Honey Sesame Chicken", serving: "1 entrée (6.2 oz)", cal: 420, p: 16, c: 44, f: 20, fiber: 2, cat: "Restaurants", sub: "Chinese" }, // Panda Express: Honey Sesame Chicken Breast
+    { name: "Chinese: Panda Express Broccoli Beef", serving: "1 entrée (6.3 oz)", cal: 190, p: 17, c: 14, f: 7, fiber: 2, cat: "Restaurants", sub: "Chinese" }, // Panda Express: Broccoli Beef
+    { name: "Chinese: Panda Express Grilled Teriyaki Chicken", serving: "1 entrée (6.1 oz)", cal: 280, p: 38, c: 13, f: 9, fiber: 0, cat: "Restaurants", sub: "Chinese" }, // Panda Express: Grilled Teriyaki Chicken
+    { name: "Chinese: Panda Express Fried Rice", serving: "1/2 side (6 oz)", cal: 305, p: 7.5, c: 54.5, f: 6.5, fiber: 1.5, cat: "Restaurants", sub: "Chinese" }, // Panda Express: Fried Rice
+    { name: "Chinese: Panda Express White Rice", serving: "1/2 side (6 oz)", cal: 285, p: 5.5, c: 64.5, f: 0, fiber: 0, cat: "Restaurants", sub: "Chinese" }, // Panda Express: White Steamed Rice
+    { name: "Chinese: Panda Express Chicken Egg Roll", serving: "1 roll", cal: 200, p: 6, c: 20, f: 10, fiber: 2, cat: "Restaurants", sub: "Chinese" }, // Panda Express: Chicken Egg Roll
+    { name: "Chinese: Panda Express Cream Cheese Rangoon", serving: "3 pieces", cal: 190, p: 5, c: 24, f: 8, fiber: 2, cat: "Restaurants", sub: "Chinese" }, // Panda Express: Cream Cheese Rangoon
+    { name: "Chinese: General Tso's chicken (estimate)", serving: "1/3 restaurant order (178 g)", cal: 526, p: 23, c: 42.8, f: 29.2, fiber: 1.6, cat: "Restaurants", sub: "Chinese" }, // USDA 167675 (178.33 g)
+    { name: "Chinese: Chicken and broccoli (estimate)", serving: "4 oz chicken, 1 cup broccoli, 1 tsp oil", cal: 242, p: 38.9, c: 11.2, f: 4.7, fiber: 5.1, cat: "Restaurants", sub: "Chinese" }, // USDA 171477 (113.4 g) + USDA 169967 (156 g)
+    { name: "Chinese: Vegetable lo mein (estimate)", serving: "1 cup", cal: 165, p: 6.5, c: 27.5, f: 3.2, fiber: 1.8, cat: "Restaurants", sub: "Chinese" }, // USDA 167677 (136 g)
+    { name: "Chinese: Steamed dumplings (estimate)", serving: "4 dumplings", cal: 113, p: 6.9, c: 11.1, f: 4.6, fiber: 1.2, cat: "Restaurants", sub: "Chinese" }, // USDA 2708708 (100 g)
+    // Restaurants / Japanese/Hibachi
+    { name: "Japanese/Hibachi: Hibachi chicken", serving: "7 oz (204 kcal omitted)", cal: 280, p: 44, c: 1, f: 11, fiber: 0, cat: "Restaurants", sub: "Japanese/Hibachi" }, // Benihana: Hibachi Chicken
+    { name: "Japanese/Hibachi: Benihana hibachi chicken", serving: "7 oz", cal: 280, p: 44, c: 1, f: 11, fiber: 0, cat: "Restaurants", sub: "Japanese/Hibachi" }, // Benihana: Hibachi Chicken
+    { name: "Japanese/Hibachi: Benihana hibachi steak", serving: "7 oz", cal: 230, p: 32, c: 1, f: 11, fiber: 0, cat: "Restaurants", sub: "Japanese/Hibachi" }, // Benihana: Hibachi Steak
+    { name: "Japanese/Hibachi: Benihana hibachi shrimp", serving: "14 shrimp", cal: 200, p: 38, c: 0, f: 5, fiber: 0, cat: "Restaurants", sub: "Japanese/Hibachi" }, // Benihana: Hibachi Shrimp
+    { name: "Japanese/Hibachi: Benihana hibachi vegetable fried rice", serving: "6.9 oz", cal: 410, p: 9, c: 75, f: 8, fiber: 6, cat: "Restaurants", sub: "Japanese/Hibachi" }, // Benihana: Hibachi Vegetable Rice
+    { name: "Japanese/Hibachi: Benihana hibachi vegetables", serving: "4 oz", cal: 40, p: 1, c: 6, f: 1, fiber: 2, cat: "Restaurants", sub: "Japanese/Hibachi" }, // Benihana: Hibachi Vegetables
+    { name: "Japanese/Hibachi: Benihana yum yum sauce", serving: "2 Tbsp (1 oz)", cal: 170, p: 0, c: 2, f: 19, fiber: 0, cat: "Restaurants", sub: "Japanese/Hibachi" }, // Benihana: Benihana’s Original
+    { name: "Japanese/Hibachi: Benihana ginger sauce", serving: "1 oz (about 2 Tbsp)", cal: 10, p: 2, c: 0, f: 0, fiber: 0, cat: "Restaurants", sub: "Japanese/Hibachi" }, // Benihana: Ginger Sauce
+    { name: "Japanese/Hibachi: Benihana California roll", serving: "1 roll (7 oz)", cal: 280, p: 13, c: 55, f: 5, fiber: 5, cat: "Restaurants", sub: "Japanese/Hibachi" }, // Benihana: California Roll
+    { name: "Japanese/Hibachi: Benihana spicy tuna roll", serving: "1 roll (6 oz)", cal: 340, p: 13, c: 56, f: 6, fiber: 1, cat: "Restaurants", sub: "Japanese/Hibachi" }, // Benihana: Spicy Tuna Roll
+    { name: "Japanese/Hibachi: Benihana edamame", serving: "1 serving (6 oz)", cal: 210, p: 18.4, c: 17, f: 8.8, fiber: 8.8, cat: "Restaurants", sub: "Japanese/Hibachi" }, // Benihana: Edamame
+    { name: "Japanese/Hibachi: Benihana miso soup", serving: "1 bowl (6.45 oz)", cal: 30, p: 2, c: 4, f: 1, fiber: 1, cat: "Restaurants", sub: "Japanese/Hibachi" }, // Benihana: Miso Soup
+    // Restaurants / McDonald's
+    { name: "McDonald's: Egg McMuffin", serving: "1 sandwich", cal: 310, p: 17, c: 30, f: 13, fiber: 2, cat: "Restaurants", sub: "McDonald's" }, // mcdn: Egg McMuffin
+    { name: "McDonald's: Big Mac", serving: "1 burger", cal: 580, p: 25, c: 45, f: 34, fiber: 3, cat: "Restaurants", sub: "McDonald's" }, // mcdn: Big Mac
+    { name: "McDonald's: World Famous Fries", serving: "medium", cal: 320, p: 5, c: 43, f: 15, fiber: 4, cat: "Restaurants", sub: "McDonald's" }, // mcdn: World Famous Fries, Medium
+    { name: "McDonald's: Chicken McNuggets", serving: "10 pieces", cal: 410, p: 23, c: 26, f: 24, fiber: 1, cat: "Restaurants", sub: "McDonald's" }, // mcdn: Chicken McNuggets, 10 Piece
+    // Restaurants / Subway
+    { name: "Subway: Fresh Fit turkey sub", serving: "6 inch, multigrain bread and vegetables", cal: 270, p: 20, c: 40, f: 4, fiber: 4, cat: "Restaurants", sub: "Subway" }, // Subway October 2026: 6" Oven Roasted Turkey (6 inch, multigrain bread and vegetables)
+    { name: "Subway: Fresh Fit grilled chicken sub", serving: "6 inch, multigrain bread and vegetables", cal: 300, p: 26, c: 40, f: 5, fiber: 4, cat: "Restaurants", sub: "Subway" }, // Subway October 2026: 6" Grilled Chicken (6 inch, multigrain bread and vegetables)
+    { name: "Subway: B.M.T. sub", serving: "6 inch", cal: 590, p: 26, c: 44, f: 35, fiber: 2, cat: "Restaurants", sub: "Subway" }, // Subway October 2026: 6" B.M.T.® (6 inch)
+    // Restaurants / Wendy's
+    { name: "Wendy's: Dave's Single", serving: "1 burger", cal: 560, p: 31, c: 37, f: 34, fiber: 2, cat: "Restaurants", sub: "Wendy's" }, // wendysnix: Dave's Single
+    { name: "Wendy's: Chili", serving: "1 serving", cal: 280, p: 19, c: 24, f: 12, fiber: 3, cat: "Restaurants", sub: "Wendy's" }, // wendysnix: Chili
+    { name: "Wendy's: Apple Pecan Salad", serving: "1 salad, no dressing", cal: 420, p: 30, c: 27, f: 22, fiber: 5, cat: "Restaurants", sub: "Wendy's" }, // wendysnix: Apple Pecan Salad, Entree
+    // Restaurants / Panera
+    { name: "Panera: Fuji Apple Chicken Salad", serving: "1/2 salad", cal: 350, p: 14, c: 24, f: 22, fiber: 3, cat: "Restaurants", sub: "Panera" }, // Panera November 2026: Fuji Apple Chicken Salad - Half
+    { name: "Panera: Broccoli Cheddar soup", serving: "1 cup", cal: 280, p: 8, c: 17, f: 20, fiber: 1, cat: "Restaurants", sub: "Panera" }, // Panera November 2026: Broccoli Cheddar - Cup
+    { name: "Panera: Homestyle Chicken Noodle Soup", serving: "1 bowl", cal: 180, p: 14, c: 21, f: 4.5, fiber: 0, cat: "Restaurants", sub: "Panera" }, // Panera November 2026: Homestyle Chicken Noodle Soup - Bowl
+    // Restaurants / Pizza
+    { name: "Pizza: Cheese pizza (estimate)", serving: "1 piece, large pizza", cal: 317, p: 13.6, c: 39.6, f: 11.5, fiber: 2.7, cat: "Restaurants", sub: "Pizza" }, // USDA 2708614 (119 g)
+    { name: "Pizza: Pepperoni pizza (estimate)", serving: "1 piece (119 g)", cal: 336, p: 13.9, c: 38.1, f: 14.2, fiber: 2.7, cat: "Restaurants", sub: "Pizza" }, // USDA 2708638 (119 g)
+    { name: "Pizza: Domino's pepperoni pizza, thin crust", serving: "1 slice", cal: 259, p: 11, c: 20.1, f: 15, fiber: 2.1, cat: "Restaurants", sub: "Pizza" }, // USDA 170370 (79 g)
   ];
 
   // Add or edit Coach Jamie's one-tap foods here. Use null for unknown values.
@@ -190,12 +470,17 @@
   }
 
   function escapeHtml(value) {
-    return String(value == null ? "" : value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+    // Build entities from character codes so publishing preserves HTML escaping.
+    var codes = {
+      "&": [38, 97, 109, 112, 59],
+      "<": [38, 108, 116, 59],
+      ">": [38, 103, 116, 59],
+      '"': [38, 113, 117, 111, 116, 59],
+      "'": [38, 35, 51, 57, 59]
+    };
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+      return String.fromCharCode.apply(null, codes[ch]);
+    });
   }
 
   function num(value, fallback) {
@@ -255,6 +540,7 @@
   }
 
   function showAuth() {
+    if (!state.user && $("water-count")) clearPersonalTracking();
     $("auth-shell").hidden = false;
     $("app-shell").hidden = true;
     $("recovery-shell").hidden = true;
@@ -325,6 +611,8 @@
     $("goal-fat").value = state.profile.daily_fat_g;
     $("profile-height").value = state.profile.height_in || "";
     $("profile-sex").value = state.profile.sex || "";
+    fillNeedsForm();
+    renderNeeds();
   }
 
   async function loadFoods() {
@@ -338,6 +626,7 @@
     state.foods = res.data || [];
     renderMacros();
     renderDailyLog();
+    loadWater(false);
   }
 
   async function loadScans(userId) {
@@ -364,12 +653,12 @@
       var details = [];
       if (food.serving) details.push(food.serving);
       if (food.cal != null) details.push(food.cal + " cal");
-      if (food.p != null) details.push("P " + food.p + "g");
-      if (food.c != null) details.push("C " + food.c + "g");
-      if (food.f != null) details.push("F " + food.f + "g");
+      details.push("Protein " + loggedMacro(food.p), "Carbs " + loggedMacro(food.c), "Fat " + loggedMacro(food.f));
       return (
         '<button class="food-chip coach-goto-chip" type="button" data-goto-index="' + idx + '" aria-label="Log ' + escapeHtml(food.name + ', ' + details.join(', ')) + '">' +
-        "<span><strong>" + escapeHtml(food.name) + "</strong><span>" + escapeHtml(details.join(" · ")) + "</span>" +
+        "<span><strong>" + escapeHtml(food.name) + "</strong><span>" +
+        escapeHtml([food.serving, food.cal != null ? food.cal + " cal" : ""].filter(Boolean).join(" · ")) +
+        "</span>" + macroLineHtml(food.p, food.c, food.f) +
         (food.notes ? '<span class="coach-goto-note">' + escapeHtml(food.notes) + "</span>" : "") +
         '</span><span class="coach-goto-add" aria-hidden="true">+</span></button>'
       );
@@ -433,6 +722,7 @@
         );
       })
       .join("");
+    renderNeedsProgress();
   }
 
   function renderDailyLog() {
@@ -452,13 +742,9 @@
                 '<div class="log-macros">' +
                 (row.serving_size ? escapeHtml(row.serving_size) + " · " : "") +
                 round1(num(row.calories, 0)) +
-                " cal · P " +
-                loggedMacro(row.protein_g) +
-                " · C " +
-                loggedMacro(row.carbs_g) +
-                " · F " +
-                loggedMacro(row.fat_g) +
-                "</div></div>" +
+                " cal</div>" +
+                macroLineHtml(row.protein_g, row.carbs_g, row.fat_g) +
+                "</div>" +
                 '<button class="icon-btn" type="button" data-delete-food="' +
                 escapeHtml(row.id) +
                 '" aria-label="Delete ' +
@@ -475,45 +761,137 @@
         "</h3><span>" +
         round1(t.cal) +
         " cal</span></div>" +
+        (rows.length ? macroLineHtml(t.p, t.c, t.f) : "") +
         body +
         "</article>"
       );
     }).join("");
-    $("daily-log").innerHTML = html;
+    $("daily-log").innerHTML = dailyTotalsHtml(state.foods) + html;
   }
 
-  function renderLibrary() {
-    var q = ($("food-search").value || "").trim().toLowerCase();
-    var list = FOODS.filter(function (food) {
-      return !q || food.name.toLowerCase().indexOf(q) !== -1;
-    });
-    $("food-library").innerHTML = list
-      .map(function (food, idx) {
-        var selected = state.selectedFood && state.selectedFood.name === food.name;
-        return (
-          '<button class="food-chip' +
-          (selected ? " is-selected" : "") +
-          '" type="button" data-food-index="' +
-          FOODS.indexOf(food) +
-          '"><span><strong>' +
-          escapeHtml(food.name) +
-          "</strong><span>" +
-          escapeHtml(food.serving) +
-          " · " +
-          food.cal +
-          " cal · P " +
-          food.p +
-          "g</span></span><span>" +
-          food.c +
-          "c / " +
-          food.f +
-          "f</span></button>"
-        );
-      })
-      .join("");
-    if (!list.length) {
-      $("food-library").innerHTML = '<p class="empty-state">No matching foods. Try a custom entry.</p>';
+  function dailyTotalsHtml(rows) {
+    var t = totalsFor(rows);
+    return '<div class="daily-totals"><strong>Daily total · ' + round1(t.cal) + ' cal</strong>' +
+      macroLineHtml(t.p, t.c, t.f) + "</div>";
+  }
+
+  var FOOD_CATEGORIES = ["Breakfast", "Proteins", "Dairy & Eggs", "Carbs & Grains", "Fruits", "Veggies & Salad", "Fats/Oils/Dressings", "Snacks", "Drinks", "Restaurants"];
+  var foodCategory = "All";
+  var foodRestaurant = "";
+
+  // Keep the original foods and their nutrition values, adding a category to each.
+  FOODS.forEach(function (food, index) {
+    if (food.cat) return;
+    if (index <= 13) food.cat = "Proteins";
+    else if (index <= 26) food.cat = "Dairy & Eggs";
+    else if (index <= 32) food.cat = "Proteins";
+    else if (index === 33) food.cat = "Snacks";
+    else if (index <= 44) food.cat = "Carbs & Grains";
+    else if (index <= 53) food.cat = "Fruits";
+    else if (index === 54 || (index >= 57 && index <= 59)) food.cat = "Fats/Oils/Dressings";
+    else if (index <= 63) food.cat = "Snacks";
+    else food.cat = "Veggies & Salad";
+  });
+
+  function inFoodCategory(food, category) {
+    if (category === "All" || food.cat === category) return true;
+    if (category === "Breakfast") return food.cat !== "Restaurants" && (/^(egg|eggs|egg whites|greek yogurt|oats|oatmeal)/i.test(food.name));
+    if (category === "Dairy & Eggs") return food.cat === "Breakfast" && /^(egg|eggs|egg whites|scrambled eggs)/i.test(food.name);
+    if (category === "Drinks") return /^(Fairlife|Milk,|Unsweetened almond milk)/.test(food.name);
+    return false;
+  }
+
+  function normalizeFoodSearch(value) {
+    return String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[’']/g, "").replace(/-/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  function macroLineHtml(p, c, f) {
+    return '<span class="food-macros"><span>Protein <b>' + escapeHtml(loggedMacro(p)) +
+      '</b></span><span>Carbs <b>' + escapeHtml(loggedMacro(c)) +
+      '</b></span><span>Fat <b>' + escapeHtml(loggedMacro(f)) + "</b></span></span>";
+  }
+
+  function renderFoodFilters() {
+    $("food-categories").innerHTML = ["All"].concat(FOOD_CATEGORIES).map(function (category) {
+      return '<button type="button" class="food-filter" data-food-category="' + escapeHtml(category) +
+        '" aria-pressed="' + (foodCategory === category ? "true" : "false") + '">' + escapeHtml(category) + "</button>";
+    }).join("");
+    var showRestaurants = foodCategory === "Restaurants";
+    $("food-restaurant-field").hidden = !showRestaurants;
+    if (showRestaurants) {
+      var restaurants = Array.from(new Set(FOODS.filter(function (food) { return food.cat === "Restaurants"; }).map(function (food) { return food.sub; }).filter(Boolean))).sort();
+      $("food-restaurant").innerHTML = '<option value="">All restaurants</option>' + restaurants.map(function (name) {
+        return '<option value="' + escapeHtml(name) + '"' + (foodRestaurant === name ? " selected" : "") + ">" + escapeHtml(name) + "</option>";
+      }).join("");
     }
+  }
+
+  function renderSelectedFood() {
+    var food = state.selectedFood;
+    var el = $("selected-food-preview");
+    el.hidden = !food;
+    if (!food) {
+      el.innerHTML = "";
+      return;
+    }
+    var scaled = scaledFood(food, currentMultiplier());
+    el.innerHTML = "<strong>Selected: " + escapeHtml(food.name) + "</strong><div>" +
+      escapeHtml(scaled.serving_size) + " · <b>" + scaled.calories + " cal</b></div>" +
+      macroLineHtml(scaled.protein_g, scaled.carbs_g, scaled.fat_g);
+  }
+
+  function renderLibrary(resetScroll) {
+    renderFoodFilters();
+    var q = normalizeFoodSearch(($("food-search").value || "").trim());
+    var tokens = q ? q.split(/\s+/) : [];
+    var list = FOODS.filter(function (food) {
+      if (!inFoodCategory(food, foodCategory)) return false;
+      if (foodCategory === "Restaurants" && foodRestaurant && food.sub !== foodRestaurant) return false;
+      if (!q) return true;
+      var aliases = "";
+      if (food.cat === "Drinks" && /coke|soda|pepper|sprite|pepsi/i.test(food.name)) aliases = " soda pop soft drink cola";
+      if (/unsweetened/i.test(food.name)) aliases += " unsweet";
+      var text = normalizeFoodSearch([food.name, food.serving, food.cat, food.sub || "", aliases].join(" "));
+      var compact = text.replace(/ /g, "");
+      return tokens.every(function (token) { return text.indexOf(token) !== -1 || (token.length >= 4 && compact.indexOf(token) !== -1); }) ||
+        compact.indexOf(q.replace(/ /g, "")) !== -1;
+    });
+    var container = $("food-library");
+    var scroll = resetScroll === true ? 0 : container.scrollTop;
+    if (foodCategory === "All" || foodCategory === "Restaurants") {
+      list = list.slice().sort(function (a, b) {
+        var diff = FOOD_CATEGORIES.indexOf(a.cat) - FOOD_CATEGORIES.indexOf(b.cat);
+        if (diff) return diff;
+        if (a.cat === "Restaurants") return (a.sub || "").localeCompare(b.sub || "");
+        return 0;
+      });
+    } else {
+      list = list.slice().sort(function (a, b) {
+        return Number(b.cat === foodCategory) - Number(a.cat === foodCategory);
+      });
+    }
+    var previousGroup = "";
+    var html = "";
+    list.forEach(function (food) {
+      var group = food.cat === "Restaurants" ? "Restaurants · " + food.sub : food.cat;
+      if (group !== previousGroup) {
+        html += '<div class="food-group-label">' + escapeHtml(group) + "</div>";
+        previousGroup = group;
+      }
+      var selected = state.selectedFood === food;
+      html += '<button class="food-chip library-food' + (selected ? " is-selected" : "") + '" type="button" aria-pressed="' + (selected ? "true" : "false") +
+        '" data-food-index="' + FOODS.indexOf(food) + '"><span><strong>' + escapeHtml(food.name) +
+        '</strong><span class="food-serving">' + escapeHtml(food.serving) + '</span>' +
+        macroLineHtml(food.p, food.c, food.f) + '</span><span class="food-calories">' + food.cal + " cal</span></button>";
+    });
+    container.innerHTML = html;
+    $("food-results-count").textContent = list.length + (list.length === 1 ? " food" : " foods");
+    if (!list.length) {
+      container.innerHTML = '<p class="empty-state">No matching foods. Try another search, choose All, or use a custom entry.</p>';
+    }
+    container.scrollTop = scroll;
+    renderSelectedFood();
   }
 
   function scaledFood(food, mult) {
@@ -1010,6 +1388,10 @@
 
   async function refreshScans() {
     state.scans = await loadScans(state.user.id);
+    if (state.profile && !state.profile.current_weight_lbs && !$("needs-weight").value) {
+      $("needs-weight").value = latestScanWeight() || "";
+    }
+    updateScanWeightHint();
     await renderScanSummary(state.scans, "scan-stats", "scan-chart", "scan-history", true, "scan-compare", "client");
   }
 
@@ -1073,6 +1455,7 @@
 
   async function refreshCoachFood() {
     if (!state.selectedClient) return;
+    loadCoachWater();
     var dayRes = await sb
       .from("food_logs")
       .select("*")
@@ -1081,7 +1464,7 @@
       .order("created_at", { ascending: true });
     if (dayRes.error) throw dayRes.error;
     var rows = dayRes.data || [];
-    $("coach-food-log").innerHTML = MEALS.map(function (meal) {
+    $("coach-food-log").innerHTML = dailyTotalsHtml(rows) + MEALS.map(function (meal) {
       var mealRows = rows.filter(function (row) {
         return row.meal_type === meal;
       });
@@ -1093,10 +1476,11 @@
                 '<div class="log-item"><div><strong>' +
                 escapeHtml(row.food_name) +
                 '</strong><div class="log-macros">' +
+                (row.serving_size ? escapeHtml(row.serving_size) + " · " : "") +
                 round1(num(row.calories, 0)) +
-                " cal · P " +
-                loggedMacro(row.protein_g) +
-                "</div></div></div>"
+                " cal</div>" +
+                macroLineHtml(row.protein_g, row.carbs_g, row.fat_g) +
+                "</div></div>"
               );
             })
             .join("")
@@ -1107,6 +1491,7 @@
         "</h3><span>" +
         round1(t.cal) +
         " cal</span></div>" +
+        (mealRows.length ? macroLineHtml(t.p, t.c, t.f) : "") +
         body +
         "</article>"
       );
@@ -1326,7 +1711,384 @@
     }
   }
 
+  // Daily water tracker
+  var waterState = { user: null, date: null, glasses: 0, loaded: false, busy: false, error: "", seq: 0 };
+
+  function dayLabel(iso) {
+    if (iso === todayISO()) return "today";
+    var p = iso.split("-").map(Number);
+    return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+
+  function renderWater() {
+    var ready = waterState.loaded && state.user && waterState.user === state.user.id && waterState.date === state.selectedDate;
+    var n = ready ? waterState.glasses : 0;
+    $("water-date").textContent = "Water for " + dayLabel(state.selectedDate) + " · 1 glass = 8 oz";
+    $("water-count").textContent = ready ? n + " of 8 glasses" : (waterState.error ? "Water unavailable" : "Loading water…");
+    $("water-ounces").textContent = ready ? (n * 8) + " oz logged · Goal: at least 64 oz" : "";
+    var glasses = "";
+    for (var i = 0; i < 8; i++) glasses += '<span class="' + (i < n ? "is-full" : "") + '"></span>';
+    $("water-glasses").innerHTML = glasses;
+    var future = state.selectedDate > todayISO();
+    $("water-add").disabled = !ready || waterState.busy || future || n >= 100;
+    $("water-remove").disabled = !ready || waterState.busy || future || n <= 0;
+    $("water-retry").hidden = !waterState.error || !!ready;
+
+    var message;
+    if (waterState.error) message = waterState.error;
+    else if (!ready) message = "";
+    else if (future) message = "You can add water on this day when it arrives.";
+    else if (n >= 8) message = "You reached your water goal. Great job taking care of yourself!";
+    else {
+      var left = 8 - n;
+      message = "You're doing great. " + left + (left === 1 ? " more glass" : " more glasses") + " to reach your water goal. Keep some water nearby!";
+      if (state.selectedDate !== todayISO()) message = left + (left === 1 ? " more glass" : " more glasses") + " would bring this day to your water goal.";
+    }
+    $("water-message").textContent = message;
+  }
+
+  async function loadWater(force) {
+    if (!state.user) return;
+    var uid = state.user.id;
+    var day = state.selectedDate;
+    var same = waterState.user === uid && waterState.date === day;
+    if (same && !force) return;
+    var seq = ++waterState.seq;
+    Object.assign(waterState, { user: uid, date: day, glasses: 0, loaded: false, busy: false, error: "" });
+    renderWater();
+    try {
+      var res = await sb.from("water_logs").select("glasses").eq("user_id", uid).eq("log_date", day).maybeSingle();
+      if (res.error) throw res.error;
+      if (seq !== waterState.seq) return;
+      waterState.glasses = res.data ? num(res.data.glasses, 0) : 0;
+      waterState.loaded = true;
+    } catch (err) {
+      if (seq !== waterState.seq) return;
+      waterState.error = "Couldn't load your water log. Please try again.";
+    }
+    renderWater();
+  }
+
+  async function changeWater(delta) {
+    if (!state.user || !waterState.loaded || waterState.busy || waterState.user !== state.user.id || waterState.date !== state.selectedDate) return;
+    if (state.selectedDate > todayISO()) return;
+    var seq = waterState.seq;
+    var day = waterState.date;
+    waterState.busy = true;
+    waterState.error = "";
+    renderWater();
+    try {
+      var res = await sb.rpc("change_tracker_water", { p_log_date: day, p_delta: delta });
+      if (res.error) throw res.error;
+      if (seq !== waterState.seq) return;
+      waterState.glasses = num(res.data, waterState.glasses);
+    } catch (err) {
+      if (seq !== waterState.seq) return;
+      waterState.error = "Couldn't confirm that water change. Your log is being refreshed.";
+      var failed = await sb.from("water_logs").select("glasses").eq("user_id", waterState.user).eq("log_date", day).maybeSingle().then(function (r) { return r; }, function () { return { error: true }; });
+      if (seq !== waterState.seq) return;
+      if (failed.error) {
+        waterState.loaded = false;
+        waterState.error = "Couldn't confirm that water change. Reload your water log before trying again.";
+      } else {
+        waterState.glasses = failed.data ? num(failed.data.glasses, 0) : 0;
+        waterState.error = "Couldn't confirm that water change. Your current water log is shown.";
+      }
+    }
+    if (seq !== waterState.seq) return;
+    waterState.busy = false;
+    renderWater();
+  }
+
+  var coachWaterSeq = 0;
+  async function loadCoachWater() {
+    if (!state.selectedClient) return;
+    var seq = ++coachWaterSeq;
+    var uid = state.selectedClient.user_id;
+    var day = state.coachDate;
+    $("coach-water").textContent = "Water: loading…";
+    try {
+      var res = await sb.from("water_logs").select("glasses").eq("user_id", uid).eq("log_date", day).maybeSingle();
+      if (res.error) throw res.error;
+      if (seq !== coachWaterSeq) return;
+      var n = res.data ? num(res.data.glasses, 0) : 0;
+      $("coach-water").innerHTML = "<strong>Water: " + n + " of 8 glasses</strong> · " + (n * 8) + " oz";
+    } catch (err) {
+      if (seq === coachWaterSeq) $("coach-water").textContent = "Water log couldn't be loaded.";
+    }
+  }
+
+  // Maintenance estimates: Mifflin-St Jeor resting energy × activity factor.
+  var selectedNeedsPlan = null;
+  var needsPlanUser = null;
+
+  function latestScanWeight() {
+    var scan = (state.scans || []).find(function (row) {
+      return row.weight_lbs != null && Number(row.weight_lbs) > 0;
+    });
+    return scan ? Number(scan.weight_lbs) : null;
+  }
+
+  function fmtCal(n) {
+    return Math.round(n).toLocaleString("en-US");
+  }
+
+  function energyFor(profile, weight) {
+    var kg = weight * 0.45359237;
+    var cm = Number(profile.height_in) * 2.54;
+    var bmr = 10 * kg + 6.25 * cm - 5 * Number(profile.age) + (profile.sex === "male" ? 5 : -161);
+    return Math.round(bmr * Number(profile.activity_factor));
+  }
+
+  function needsMacros(calories, weight) {
+    var protein = Math.round(weight * 0.9);
+    var fat = Math.round((calories * 0.275) / 9);
+    var remaining = calories - protein * 4 - fat * 9;
+    return {
+      cal: calories,
+      p: protein,
+      c: Math.max(0, Math.round(remaining / 4)),
+      f: fat,
+      tight: remaining < 0
+    };
+  }
+
+  function calculateNeeds(profile) {
+    if (!profile || !profile.sex || !profile.age || !profile.height_in || !profile.current_weight_lbs || !profile.activity_factor) return null;
+    var current = Number(profile.current_weight_lbs);
+    var goal = profile.goal_weight_lbs ? Number(profile.goal_weight_lbs) : null;
+    var basis = goal || current;
+    var maintain = energyFor(profile, current);
+    var floor = profile.sex === "male" ? 1500 : 1200;
+    var suggestedLoss = Math.max(floor, maintain - 500);
+    var deficit = Math.max(0, maintain - suggestedLoss);
+    var rate = deficit / 500;
+    var plans = {
+      maintain: { title: "Maintain", macros: needsMacros(maintain, basis) },
+      lose: { title: "Lose weight", macros: needsMacros(suggestedLoss, basis) }
+    };
+    if (goal) plans.goal = { title: "Maintain at goal weight", macros: needsMacros(energyFor(profile, goal), basis) };
+    return { current: current, goal: goal, basis: basis, maintain: maintain, floor: floor, loss: suggestedLoss, rate: rate, plans: plans };
+  }
+
+  function fillNeedsForm() {
+    var p = state.profile;
+    if (!p) return;
+    $("needs-sex").value = p.sex || "";
+    $("needs-age").value = p.age || "";
+    $("needs-height").value = p.height_in || "";
+    $("needs-weight").value = p.current_weight_lbs || latestScanWeight() || "";
+    $("needs-goal").value = p.goal_weight_lbs || "";
+    $("needs-activity").value = p.activity_factor ? String(Number(p.activity_factor)) : "";
+    var open = !calculateNeeds(p);
+    $("needs-details").open = open;
+    updateScanWeightHint();
+  }
+
+  function updateScanWeightHint() {
+    var w = latestScanWeight();
+    var show = w != null && state.profile && Number(state.profile.current_weight_lbs || 0) !== w;
+    $("needs-scan-hint").hidden = !show;
+    if (show) $("needs-use-scan").textContent = "Use latest check-in weight (" + round1(w) + " lb)";
+  }
+
+  function macroDetails(plan, basis) {
+    var m = plan.macros;
+    return '<div class="needs-card"><h4>' + escapeHtml(plan.title) + '</h4>' +
+      '<div class="needs-calories">' + fmtCal(m.cal) + ' <span>calories/day</span></div>' +
+      '<div class="food-macros"><span>Protein <b>' + m.p + 'g</b></span><span>Carbs <b>' + m.c + 'g</b></span><span>Fat <b>' + m.f + 'g</b></span></div>' +
+      (m.tight ? '<p class="help-text">Protein and fat use up these calories at the suggested amounts. Check with Coach Jamie before using this macro split.</p>' : "") +
+      "</div>";
+  }
+
+  function renderNeeds() {
+    if (!$("needs-results")) return;
+    var p = state.profile;
+    var result = calculateNeeds(p);
+    if (!result) {
+      $("needs-results").innerHTML = '<p class="help-text">Add your details and save to see your daily calories, macros, and a simple explanation.</p>';
+      return;
+    }
+    var losingGoal = result.goal && result.goal < result.current;
+    var owner = state.user ? state.user.id : null;
+    if (needsPlanUser !== owner) {
+      selectedNeedsPlan = null;
+      needsPlanUser = owner;
+    }
+    if (!selectedNeedsPlan || !result.plans[selectedNeedsPlan]) selectedNeedsPlan = losingGoal ? "lose" : "maintain";
+
+    var timeline;
+    if (!result.goal) {
+      timeline = "Add an optional goal weight to see about how many weeks it could take.";
+    } else if (result.goal === result.current) {
+      timeline = "You're already at your goal weight. Focus on maintaining it.";
+    } else if (result.goal > result.current) {
+      timeline = "Your goal is " + round1(result.goal - result.current) + " lb above your current weight. Check with Coach Jamie about a plan to gain.";
+    } else if (result.rate <= 0) {
+      timeline = "Your maintenance estimate is already near or below the suggested minimum. Check with Coach Jamie before cutting calories.";
+    } else {
+      var diff = round1(result.current - result.goal);
+      var weeks = diff / result.rate;
+      var time = weeks < 1 ? "less than 1 week" : "about " + round1(weeks) + (round1(weeks) === 1 ? " week" : " weeks");
+      timeline = "<strong>Estimated time to your goal: " + time + ".</strong> " + diff + " lb to lose ÷ " +
+        (result.rate === 1 ? "1" : round1(result.rate)) + " lb per week.";
+      if (result.rate < 1 && Math.abs(result.rate - round1(result.rate)) > 0.001) {
+        timeline = "<strong>Estimated time to your goal: " + time + ".</strong> " + diff + " lb to lose ÷ " +
+          result.rate.toFixed(2) + " lb per week.";
+      }
+    }
+
+    var cards = macroDetails(result.plans.maintain, result.basis);
+    if (result.rate > 0) cards += macroDetails(result.plans.lose, result.basis);
+    else cards += '<div class="needs-card"><h4>Lose weight</h4><p>A lower calorie target would go below the suggested minimum of ' + fmtCal(result.floor) + ' calories. Talk with Coach Jamie about a safe plan.</p></div>';
+    if (result.plans.goal) cards += macroDetails(result.plans.goal, result.basis);
+
+    var floorNote = "";
+    if (result.rate > 0 && result.rate < 1) {
+      floorNote = '<p class="help-text">Your weight-loss target stops at ' + fmtCal(result.floor) +
+        ' calories to keep you from going too low. That may mean losing closer to ' + result.rate.toFixed(2) + ' lb per week.</p>';
+    }
+
+    var choices = Object.keys(result.plans).filter(function (key) {
+      return key !== "lose" || result.rate > 0;
+    }).map(function (key) {
+      return '<option value="' + key + '"' + (selectedNeedsPlan === key ? " selected" : "") + ">" + escapeHtml(result.plans[key].title) + "</option>";
+    }).join("");
+
+    $("needs-results").innerHTML =
+      '<div class="needs-explainer"><h3>Understanding your numbers</h3><ul>' +
+      "<li>Your body burns about <strong>" + fmtCal(result.maintain) + " calories</strong> a day to stay at your current weight.</li>" +
+      "<li>Eating about 500 fewer a day = about 1 lb lost per week.</li>" +
+      "<li>" + timeline + "</li>" +
+      "<li>Recheck every 10 lbs because your needs drop as you lose.</li>" +
+      "<li>Don't go below 1,200 (women) / 1,500 (men).</li>" +
+      "<li>Protein helps keep muscle while you lose fat.</li>" +
+      "</ul></div>" +
+      '<div class="needs-grid">' + cards + "</div>" + floorNote +
+      "<p class=\"help-text\">Macros are a starting point: about " + Math.round(result.basis * 0.8) + "–" + Math.round(result.basis) +
+      "g protein a day, based on " + (result.goal ? "your goal weight" : "your current weight") +
+      ". Fat is about 25–30% of calories, and carbs make up the rest. The cards use the middle of those ranges.</p>" +
+      '<div class="needs-progress"><h3>Compare your food log</h3>' +
+      '<div class="field"><label for="needs-plan">Plan</label><select id="needs-plan">' + choices + "</select></div>" +
+      '<div id="needs-progress-bars"></div></div>';
+    $("needs-plan").addEventListener("change", function () {
+      selectedNeedsPlan = this.value;
+      renderNeedsProgress();
+    });
+    renderNeedsProgress();
+  }
+
+  function renderNeedsProgress() {
+    var box = $("needs-progress-bars");
+    if (!box) return;
+    var result = calculateNeeds(state.profile);
+    if (!result || !selectedNeedsPlan || !result.plans[selectedNeedsPlan]) {
+      box.innerHTML = "";
+      return;
+    }
+    var m = result.plans[selectedNeedsPlan].macros;
+    var t = totalsFor(state.foods);
+    box.innerHTML = '<p class="help-text">What you logged ' + (state.selectedDate === todayISO() ? "today" : "on " + escapeHtml(dayLabel(state.selectedDate))) + "</p>" +
+      [
+        ["Calories", t.cal, m.cal, ""],
+        ["Protein", t.p, m.p, "g"],
+        ["Carbs", t.c, m.c, "g"],
+        ["Fat", t.f, m.f, "g"]
+      ].map(function (row) {
+        var used = row[1], target = row[2];
+        var pct = target > 0 ? Math.min(100, used / target * 100) : (used > 0 ? 100 : 0);
+        var diff = round1(target - used);
+        return '<div class="needs-bar-row"><div class="needs-bar-label"><strong>' + row[0] + "</strong><span>" +
+          (row[0] === "Calories" ? fmtCal(used) : round1(used)) + row[3] + " / " +
+          (row[0] === "Calories" ? fmtCal(target) : target) + row[3] + "</span></div>" +
+          '<div class="bar needs-bar' + (used > target ? " is-over" : "") + '" role="progressbar" aria-label="' + row[0] +
+          '" aria-valuemin="0" aria-valuemax="' + Math.max(target, 1) + '" aria-valuenow="' + Math.min(Math.max(0, used), Math.max(target, 1)) +
+          '"><span style="width:' + pct + '%"></span></div>' +
+          '<div class="needs-bar-note">' + (diff >= 0 ? (row[0] === "Calories" ? fmtCal(diff) : diff) + row[3] + " remaining" :
+            (row[0] === "Calories" ? fmtCal(-diff) : -diff) + row[3] + " over") + "</div></div>";
+      }).join("");
+  }
+
+  async function saveNeeds(event) {
+    event.preventDefault();
+    if (!state.user) return;
+    var status = $("needs-status");
+    var button = $("needs-save");
+    var uid = state.user.id;
+    var payload = {
+      sex: $("needs-sex").value,
+      age: Number($("needs-age").value),
+      height_in: Number($("needs-height").value),
+      current_weight_lbs: Number($("needs-weight").value),
+      activity_factor: Number($("needs-activity").value),
+      goal_weight_lbs: $("needs-goal").value === "" ? null : Number($("needs-goal").value),
+      updated_at: new Date().toISOString()
+    };
+    button.disabled = true;
+    status.textContent = "Saving…";
+    try {
+      var res = await sb.from("tracker_profiles").update(payload).eq("user_id", uid).select("*").single();
+      if (res.error) throw res.error;
+      if (!state.user || state.user.id !== uid) return;
+      state.profile = res.data;
+      $("profile-height").value = state.profile.height_in || "";
+      $("profile-sex").value = state.profile.sex || "";
+      selectedNeedsPlan = null;
+      fillNeedsForm();
+      renderNeeds();
+      status.textContent = "Your details are saved.";
+    } catch (err) {
+      status.textContent = "Couldn't save your details. " + friendlyError(err);
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  function bindWaterAndNeeds() {
+    $("water-add").addEventListener("click", function () { changeWater(1); });
+    $("water-remove").addEventListener("click", function () { changeWater(-1); });
+    $("water-retry").addEventListener("click", function () { loadWater(true); });
+    $("needs-form").addEventListener("submit", saveNeeds);
+    $("needs-use-scan").addEventListener("click", function () {
+      var w = latestScanWeight();
+      if (w != null) {
+        $("needs-weight").value = w;
+        $("needs-status").textContent = "Tap Save my details to update your estimates.";
+      }
+    });
+    $("food-categories").addEventListener("click", function (event) {
+      var btn = event.target.closest("[data-food-category]");
+      if (!btn) return;
+      foodCategory = btn.getAttribute("data-food-category");
+      foodRestaurant = "";
+      $("food-library").scrollTop = 0;
+      renderLibrary(true);
+      var active = $("food-categories").querySelector('[aria-pressed="true"]');
+      if (active) active.focus({ preventScroll: true });
+    });
+    $("food-restaurant").addEventListener("change", function () {
+      foodRestaurant = this.value;
+      renderLibrary(true);
+    });
+  }
+
+  function clearPersonalTracking() {
+    waterState.seq++;
+    Object.assign(waterState, { user: null, date: null, glasses: 0, loaded: false, busy: false, error: "" });
+    coachWaterSeq++;
+    selectedNeedsPlan = null;
+    needsPlanUser = null;
+    $("needs-form").reset();
+    $("needs-results").innerHTML = "";
+    $("needs-status").textContent = "";
+    $("coach-water").textContent = "";
+    renderWater();
+    $("water-count").textContent = "";
+    $("water-message").textContent = "";
+  }
+
   function bind() {
+    bindWaterAndNeeds();
     $("tab-signin").addEventListener("click", function () {
       setAuthMode("signin");
     });
@@ -1470,24 +2232,28 @@
       }
     });
 
-    $("food-search").addEventListener("input", renderLibrary);
+    $("food-search").addEventListener("input", function () { renderLibrary(true); });
     $("food-library").addEventListener("click", function (event) {
       var btn = event.target.closest("[data-food-index]");
       if (!btn) return;
       state.selectedFood = FOODS[Number(btn.getAttribute("data-food-index"))];
       renderLibrary();
+      var chosen = $("food-library").querySelector('[data-food-index="' + FOODS.indexOf(state.selectedFood) + '"]');
+      if (chosen) chosen.focus({ preventScroll: true });
     });
     $("mult-row").addEventListener("click", function (event) {
       var btn = event.target.closest("[data-mult]");
       if (!btn) return;
       state.multiplier = num(btn.getAttribute("data-mult"), 1);
       $("custom-mult").value = state.multiplier;
+      renderSelectedFood();
       Array.prototype.forEach.call($("mult-row").querySelectorAll(".mult-btn"), function (el) {
         el.setAttribute("aria-pressed", el === btn ? "true" : "false");
       });
     });
     $("custom-mult").addEventListener("input", function () {
       state.multiplier = currentMultiplier();
+      renderSelectedFood();
     });
 
     $("quick-log-btn").addEventListener("click", async function () {
