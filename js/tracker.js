@@ -438,6 +438,7 @@
   var SOURCE_LABELS = {
     manual: "Manual / tape",
     inbody: "InBody",
+    etekcity: "Etekcity Smart Scale",
     smart_scale: "Smart scale",
     navy_estimate: "Navy estimate",
     clinic_scan: "Clinic scan",
@@ -1043,7 +1044,20 @@
             scan.weight_lbs != null ? round1(scan.weight_lbs) + " lbs" : null,
             scan.body_fat_pct != null ? round1(scan.body_fat_pct) + "% fat" : null,
             scan.muscle_mass_lbs != null ? round1(scan.muscle_mass_lbs) + " lbs muscle" : null,
-            scan.waist_in != null ? "waist " + round1(scan.waist_in) + " in" : null
+            scan.skeletal_muscle_pct != null ? round1(scan.skeletal_muscle_pct) + "% skeletal muscle" : null,
+            scan.water_pct != null ? round1(scan.water_pct) + "% water" : null,
+            scan.visceral_fat != null ? "visceral fat " + round1(scan.visceral_fat) : null,
+            scan.bmr != null ? "BMR " + Math.round(scan.bmr) + " kcal" : null,
+            scan.metabolic_age != null ? "metabolic age " + scan.metabolic_age : null,
+            scan.bmi != null ? "BMI " + round1(scan.bmi) : null,
+            scan.bone_mass_lbs != null ? round1(scan.bone_mass_lbs) + " lbs bone" : null,
+            scan.protein_pct != null ? round1(scan.protein_pct) + "% protein" : null,
+            scan.subcutaneous_fat_pct != null ? round1(scan.subcutaneous_fat_pct) + "% subcutaneous fat" : null,
+            scan.fat_free_weight_lbs != null ? round1(scan.fat_free_weight_lbs) + " lbs fat-free" : null,
+            scan.waist_in != null ? "waist " + round1(scan.waist_in) + " in" : null,
+            scan.hips_in != null ? "hips " + round1(scan.hips_in) + " in" : null,
+            scan.right_calf_in != null ? "right calf " + round1(scan.right_calf_in) + " in" : null,
+            scan.left_calf_in != null ? "left calf " + round1(scan.left_calf_in) + " in" : null
           ]
             .filter(Boolean)
             .join(" · ") +
@@ -1371,17 +1385,25 @@
       body_fat_pct: val("bf"),
       muscle_mass_lbs: val("muscle"),
       bmi: bmi,
-      water_pct: prefix === "scan-" ? val("water") : null,
-      visceral_fat: prefix === "scan-" ? val("visceral") : null,
-      metabolic_age: prefix === "scan-" ? val("metage") : null,
+      water_pct: val("water"),
+      visceral_fat: val("visceral"),
+      metabolic_age: val("metage"),
+      skeletal_muscle_pct: val("skeletal"),
+      bmr: val("bmr") == null ? null : Math.round(val("bmr")),
+      bone_mass_lbs: val("bone"),
+      protein_pct: val("protein"),
+      subcutaneous_fat_pct: val("subcut"),
+      fat_free_weight_lbs: val("fatfree"),
       neck_in: val("neck"),
       chest_in: val("chest"),
       waist_in: val("waist"),
       hips_in: val("hips"),
-      right_arm_in: prefix === "scan-" ? val("rarm") : null,
-      left_arm_in: prefix === "scan-" ? val("larm") : null,
-      right_thigh_in: prefix === "scan-" ? val("rthigh") : null,
-      left_thigh_in: prefix === "scan-" ? val("lthigh") : null,
+      right_arm_in: val("rarm"),
+      left_arm_in: val("larm"),
+      right_thigh_in: val("rthigh"),
+      left_thigh_in: val("lthigh"),
+      right_calf_in: val("rcalf"),
+      left_calf_in: val("lcalf"),
       notes: $(prefix + "notes").value || ""
     };
   }
@@ -2454,7 +2476,7 @@
         if (res.error) throw res.error;
         event.target.reset();
         $("scan-date").value = todayISO();
-        $("scan-source").value = "manual";
+        $("scan-source").value = "etekcity";
         clearPhotoSet("client");
         await refreshScans();
         banner("Check-in saved.", "ok");
