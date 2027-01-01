@@ -445,7 +445,8 @@
                     <label for="scan-source">Scan source</label>
                     <select id="scan-source">
                       <option value="methreesixty">MeThreeSixty 3D Scan</option>
-                      <option value="manual" selected>Manual / tape</option>
+                      <option value="manual">Manual / tape</option>
+                      <option value="etekcity" selected>Etekcity Smart Scale</option>
                       <option value="smart_scale">Smart scale</option>
                       <option value="inbody">InBody</option>
                       <option value="clinic_scan">Clinic scan</option>
@@ -482,6 +483,17 @@
                   </div>
                 </div>
 
+                <h3>Etekcity smart scale (optional)</h3>
+                <p class="help-text">Copy these from the VeSync app if you use the Etekcity scale.</p>
+                <div class="form-grid two">
+                  <div class="field"><label for="scan-skeletal">Skeletal muscle %</label><input id="scan-skeletal" type="number" min="1" max="90" step="0.1"></div>
+                  <div class="field"><label for="scan-bmr">BMR (kcal)</label><input id="scan-bmr" type="number" min="1" step="1"></div>
+                  <div class="field"><label for="scan-bone">Bone mass (lbs)</label><input id="scan-bone" type="number" min="0.1" step="0.1"></div>
+                  <div class="field"><label for="scan-protein">Protein %</label><input id="scan-protein" type="number" min="1" max="60" step="0.1"></div>
+                  <div class="field"><label for="scan-subcut">Subcutaneous fat %</label><input id="scan-subcut" type="number" min="1" max="75" step="0.1"></div>
+                  <div class="field"><label for="scan-fatfree">Fat-free body weight (lbs)</label><input id="scan-fatfree" type="number" min="1" step="0.1"></div>
+                </div>
+
                 <h3>Tape measurements (inches)</h3>
                 <div class="form-grid two">
                   <div class="field"><label for="scan-neck">Neck</label><input id="scan-neck" type="number" min="1" step="0.1"></div>
@@ -492,6 +504,8 @@
                   <div class="field"><label for="scan-larm">Left arm</label><input id="scan-larm" type="number" min="1" step="0.1"></div>
                   <div class="field"><label for="scan-rthigh">Right thigh</label><input id="scan-rthigh" type="number" min="1" step="0.1"></div>
                   <div class="field"><label for="scan-lthigh">Left thigh</label><input id="scan-lthigh" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="scan-rcalf">Right calf</label><input id="scan-rcalf" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="scan-lcalf">Left calf</label><input id="scan-lcalf" type="number" min="1" step="0.1"></div>
                 </div>
                 <div class="field">
                   <label for="scan-notes">Notes (optional)</label>
@@ -594,7 +608,8 @@
                     <label for="coach-scan-source">Scan source</label>
                     <select id="coach-scan-source">
                       <option value="methreesixty">MeThreeSixty 3D Scan</option>
-                      <option value="manual" selected>Manual / tape</option>
+                      <option value="manual">Manual / tape</option>
+                      <option value="etekcity" selected>Etekcity Smart Scale</option>
                       <option value="smart_scale">Smart scale</option>
                       <option value="inbody">InBody</option>
                       <option value="clinic_scan">Clinic scan</option>
@@ -609,6 +624,28 @@
                   <div class="field"><label for="coach-scan-hips">Hips (in)</label><input id="coach-scan-hips" type="number" min="1" step="0.1"></div>
                   <div class="field"><label for="coach-scan-neck">Neck (in)</label><input id="coach-scan-neck" type="number" min="1" step="0.1"></div>
                   <div class="field"><label for="coach-scan-chest">Chest (in)</label><input id="coach-scan-chest" type="number" min="1" step="0.1"></div>
+                </div>
+                <h3>Etekcity smart scale (optional)</h3>
+                <p class="help-text">Copy these from the VeSync app if you use the Etekcity scale.</p>
+                <div class="form-grid two">
+                  <div class="field"><label for="coach-scan-skeletal">Skeletal muscle %</label><input id="coach-scan-skeletal" type="number" min="1" max="90" step="0.1"></div>
+                  <div class="field"><label for="coach-scan-bmr">BMR (kcal)</label><input id="coach-scan-bmr" type="number" min="1" step="1"></div>
+                  <div class="field"><label for="coach-scan-bone">Bone mass (lbs)</label><input id="coach-scan-bone" type="number" min="0.1" step="0.1"></div>
+                  <div class="field"><label for="coach-scan-protein">Protein %</label><input id="coach-scan-protein" type="number" min="1" max="60" step="0.1"></div>
+                  <div class="field"><label for="coach-scan-subcut">Subcutaneous fat %</label><input id="coach-scan-subcut" type="number" min="1" max="75" step="0.1"></div>
+                  <div class="field"><label for="coach-scan-fatfree">Fat-free body weight (lbs)</label><input id="coach-scan-fatfree" type="number" min="1" step="0.1"></div>
+                </div>
+                <h3>Tape measurements (inches), continued</h3>
+                <div class="form-grid two">
+                  <div class="field"><label for="coach-scan-water">Water %</label><input id="coach-scan-water" type="number" min="10" max="90" step="0.1"></div>
+                  <div class="field"><label for="coach-scan-visceral">Visceral fat</label><input id="coach-scan-visceral" type="number" min="0" step="0.1"></div>
+                  <div class="field"><label for="coach-scan-metage">Metabolic age</label><input id="coach-scan-metage" type="number" min="10" max="120" step="1"></div>
+                  <div class="field"><label for="coach-scan-rarm">Right arm (in)</label><input id="coach-scan-rarm" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="coach-scan-larm">Left arm (in)</label><input id="coach-scan-larm" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="coach-scan-rthigh">Right thigh (in)</label><input id="coach-scan-rthigh" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="coach-scan-lthigh">Left thigh (in)</label><input id="coach-scan-lthigh" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="coach-scan-rcalf">Right calf (in)</label><input id="coach-scan-rcalf" type="number" min="1" step="0.1"></div>
+                  <div class="field"><label for="coach-scan-lcalf">Left calf (in)</label><input id="coach-scan-lcalf" type="number" min="1" step="0.1"></div>
                 </div>
                 <div class="field"><label for="coach-scan-notes">Notes</label><textarea id="coach-scan-notes" maxlength="400"></textarea></div>
                 <h3>Progress photos</h3>
